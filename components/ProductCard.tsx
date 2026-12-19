@@ -30,16 +30,11 @@ export default function ProductCard({
             <div className="flex h-full items-center justify-center text-[13px] text-accent-dark">Photo coming soon</div>
           )}
         </div>
-        <div className="mt-4 flex items-start justify-between gap-4 px-1">
-          <div className="min-w-0">
-            <h3 className="truncate text-[19px] font-medium leading-tight tracking-tight text-content">{product.name}</h3>
-            {product.categories?.name && <p className="mt-1 truncate text-[13px] text-content-secondary">{product.categories.name}</p>}
-          </div>
-          {product.price != null && (
-            <p className="whitespace-nowrap pt-0.5 text-[15px] tabular-nums text-content">
-              {product.currency}&nbsp;{Number(product.price).toLocaleString()}
-            </p>
-          )}
+        <div className="mt-4 px-1">
+          <h3 className="line-clamp-2 text-[19px] font-medium leading-tight tracking-tight text-content">{product.name}</h3>
+          <p className="mt-1 text-[14px] tabular-nums text-content-secondary">
+            {[product.categories?.name, product.price != null ? `${product.currency}\u00A0${Number(product.price).toLocaleString()}` : null].filter(Boolean).join(" · ")}
+          </p>
         </div>
       </Link>
     </Reveal>

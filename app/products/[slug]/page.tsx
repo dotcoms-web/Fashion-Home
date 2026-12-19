@@ -5,73 +5,73 @@ import { getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import StickyEnquire from "@/components/StickyEnquire";
+import Reveal from "@/components/Reveal";
 import type { Product } from "@/types";
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const supabase = supabaseServer();
-  const { data: product } = await supabase
-    .from("products")
-    .select("*, categories(*)")
-    .eq("slug", params.slug)
-    .eq("is_published", true)
-    .single();
-
+  const { data: product } = await supabase.from("products").select("*, categories(*)").eq("slug", params.slug).eq("is_published", true).single();
   if (!product) return notFound();
 
   const p = product as Product;
   const images = p.images ?? [];
   const number = await getWhatsAppNumber(supabase);
   const href = buildWhatsAppLink({ product: p, number, siteUrl: getSiteUrl() });
+  const price = p.price != null ? `${p.currency}\u00A0${Number(p.price).toLocaleString()}` : "";
 
   return (
-    <div className="pb-28 md:pb-0">
-      <div className="mx-auto grid max-w-[1200px] gap-6 md:grid-cols-2 md:gap-14 md:px-10 md:pb-16 md:pt-28">
-        {/* Photos: full-bleed swipe strip on mobile, stacked grid on desktop */}
-        <div>
-          <div className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto md:hidden">
-            {images.length === 0 && <div className="aspect-square w-full bg-black/[0.04]" />}
-            {images.map((img, i) => (
-              <div key={img} className="relative aspect-square w-full shrink-0 snap-center bg-black/[0.03]">
-                <Image src={img} alt={`${p.name} ${i + 1}`} fill sizes="100vw" className="object-cover" priority={i === 0} />
+    <div className="pb-32">
+      <header className="container-apple pt-28 text-center md:pt-40">
+        {p.categories?.name && <p className="eyebrow">{p.categories.name}</p>}
+        <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
+        {price && <p className="mt-5 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
+        <WhatsAppButton href={href} className="mt-8" />
+      </header>
+
+      {/* Mobile: swipe strip. Desktop: big lead photo, then a two-up grid. */}
+      <div className="mt-12 md:mt-20">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 md:hidden">
+          {images.length === 0 && <div className="aspect-[4/5] w-full rounded-[28px] bg-sand" />}
+          {images.map((img, i) => (
+            <div key={img} className="relative aspect-[4/5] w-[86vw] shrink-0 snap-center overflow-hidden rounded-[28px] bg-sand">
+              <Image src={img} alt={`${p.name}, photo ${i + 1}`} fill sizes="86vw" className="object-cover" priority={i === 0} />
+            </div>
+          ))}
+        </div>
+        {images.length > 1 && <p className="mt-3 text-center text-[13px] text-content-secondary md:hidden">Swipe for more photos</p>}
+
+        <div className="container-apple hidden space-y-5 md:block">
+          {images[0] && (
+            <Reveal>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[44px] bg-sand">
+                <Image src={images[0]} alt={p.name} fill sizes="1320px" className="object-cover" priority />
               </div>
-            ))}
-          </div>
-          <div className="hidden space-y-4 md:block">
-            {images.map((img, i) => (
-              <div key={img} className="relative aspect-square overflow-hidden rounded-[28px] bg-sand">
-                <Image src={img} alt={`${p.name} ${i + 1}`} fill sizes="50vw" className="object-cover" priority={i === 0} />
-              </div>
-            ))}
-          </div>
+            </Reveal>
+          )}
           {images.length > 1 && (
-            <p className="mt-2 text-center text-[12px] text-content-secondary md:hidden">
-              Swipe for more photos · {images.length}
-            </p>
+            <div className="grid grid-cols-2 gap-5">
+              {images.slice(1).map((img, i) => (
+                <Reveal key={img} delay={(i % 2) * 90}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] bg-sand">
+                    <Image src={img} alt={`${p.name}, photo ${i + 2}`} fill sizes="660px" className="object-cover" loading="lazy" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           )}
-        </div>
-
-        <div className="px-6 md:sticky md:top-28 md:h-fit md:px-0">
-          {p.categories?.name && (
-            <p className="eyebrow">{p.categories.name}</p>
-          )}
-          <h1 className="mt-2 text-[clamp(2.5rem,5vw,4.25rem)] text-content">{p.name}</h1>
-          {p.price != null && (
-            <p className="mt-4 text-xl tabular-nums text-content">
-              {p.currency} {Number(p.price).toLocaleString()}
-            </p>
-          )}
-          {p.description && (
-            <p className="mt-6 whitespace-pre-line text-[16px] leading-relaxed text-content-secondary">{p.description}</p>
-          )}
-          <WhatsAppButton href={href} className="mt-8 hidden md:inline-flex" />
         </div>
       </div>
 
-      {/* Sticky enquire bar, mobile only */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-light/90 px-4 pt-3 backdrop-blur-xl md:hidden dark:border-hairline-dark dark:bg-surface-dark/90"
-           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-        <WhatsAppButton href={href} className="w-full" />
-      </div>
+      {p.description && (
+        <section className="container-apple py-20 md:py-32">
+          <Reveal>
+            <p className="mx-auto max-w-2xl whitespace-pre-line text-[19px] leading-[1.55] text-content md:text-[24px]">{p.description}</p>
+          </Reveal>
+        </section>
+      )}
+
+      <StickyEnquire name={p.name} price={price} href={href} />
     </div>
   );
 }
