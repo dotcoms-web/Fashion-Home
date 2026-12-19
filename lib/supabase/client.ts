@@ -1,9 +1,7 @@
 "use client";
 
-import { createClient } from "@supabase/supabase-js";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 
-export const supabaseBrowser = () =>
-  createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+// Uses cookies (so middleware and server components can see the session)
+// and reuses one client instead of creating a new one on every render.
+export const supabaseBrowser = () => createClientComponentClient();
