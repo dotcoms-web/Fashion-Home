@@ -15,7 +15,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: { c
 
   return (
     <div className="container-apple py-10 md:py-16">
-      <h1 className="text-3xl font-semibold tracking-tightest md:text-4xl">The Collection</h1>
+      <p className="eyebrow">Collection</p>
+      <h1 className="mt-4 text-5xl text-walnut md:text-7xl">The Collection</h1>
 
       {categories && categories.length > 0 && (
         <div className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:px-0 [scrollbar-width:none]">
@@ -27,7 +28,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: { c
       )}
 
       <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 md:mt-12 md:grid-cols-3 lg:grid-cols-4">
-        {(products as unknown as Product[] | null)?.map((p) => <ProductCard key={p.id} product={p} />)}
+        {(products as unknown as Product[] | null)?.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
       </div>
 
       {products?.length === 0 && (
@@ -43,7 +44,7 @@ function Pill({ href, label, active }: { href: string; label: string; active: bo
       href={href}
       className={`whitespace-nowrap rounded-full border px-4 py-2 text-[14px] transition ${
         active
-          ? "border-content bg-content text-content-inverse dark:border-content-inverse dark:bg-content-inverse dark:text-content"
+          ? "border-walnut bg-walnut text-surface-light"
           : "border-hairline text-content-secondary hover:border-content dark:border-hairline-dark"
       }`}
     >

@@ -54,9 +54,9 @@ export default async function ProductPage({ params }: { params: { slug: string }
           {p.categories?.name && (
             <p className="text-[12px] uppercase tracking-wideish text-content-secondary">{p.categories.name}</p>
           )}
-          <h1 className="mt-2 text-3xl font-semibold tracking-tightest md:text-4xl">{p.name}</h1>
+          <h1 className="mt-2 text-5xl leading-none text-walnut md:text-6xl">{p.name}</h1>
           {p.price != null && (
-            <p className="mt-3 text-xl text-content-secondary">
+            <p className="mt-4 text-xl text-walnut">
               {p.currency} {Number(p.price).toLocaleString()}
             </p>
           )}

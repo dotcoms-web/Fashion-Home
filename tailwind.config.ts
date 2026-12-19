@@ -1,48 +1,26 @@
 import type { Config } from "tailwindcss";
 
+// Palette sampled from the Fashion Home logo.
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        surface: {
-          light: "#FAFAF8",
-          dark: "#0B0B0C",
-        },
-        content: {
-          DEFAULT: "#1D1D1F",
-          inverse: "#F5F5F7",
-          secondary: "#8A8A8E",
-        },
-        accent: {
-          DEFAULT: "#C9A876",
-          dark: "#B8955E",
-        },
-        hairline: "rgba(0,0,0,0.08)",
-        "hairline-dark": "rgba(255,255,255,0.12)",
+        surface: { light: "#FAF1E8", dark: "#3A2A1A" }, // cream / deep walnut
+        content: { DEFAULT: "#3A2A1A", inverse: "#FAF1E8", secondary: "#7A6148" },
+        walnut: "#5E4429", // logo brown
+        accent: { DEFAULT: "#BA9F83", dark: "#7A6148" }, // logo tan
+        sand: "#F1E3D3",
+        hairline: "rgba(94,68,41,0.16)",
+        "hairline-dark": "rgba(250,241,232,0.16)",
       },
       fontFamily: {
-        display: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "SF Pro Display",
-          "Segoe UI",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
-      letterSpacing: {
-        tightest: "-0.04em",
-        wideish: "0.08em",
-      },
-      transitionTimingFunction: {
-        apple: "cubic-bezier(0.28, 0.11, 0.32, 1)",
-      },
+      letterSpacing: { tightest: "-0.02em", wideish: "0.14em" },
+      transitionTimingFunction: { apple: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },
   },
   plugins: [],

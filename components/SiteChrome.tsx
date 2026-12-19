@@ -1,19 +1,25 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
 
-// Shows the public nav/footer everywhere except the admin area.
-export default function SiteChrome({ children }: { children: React.ReactNode }) {
+// Public nav/footer everywhere except the admin area. They are rendered
+// on the server and passed in, so they can fetch data.
+export default function SiteChrome({
+  nav,
+  footer,
+  children,
+}: {
+  nav: React.ReactNode;
+  footer: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return <>{children}</>;
-
   return (
     <>
-      <NavBar />
+      {nav}
       <main className="pt-16">{children}</main>
-      <Footer />
+      {footer}
     </>
   );
 }
