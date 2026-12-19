@@ -1,14 +1,18 @@
 import { supabaseServer } from "@/lib/supabase/server";
-import { getWhatsAppNumber } from "@/lib/settings";
+import { getHeroImage, getWhatsAppNumber } from "@/lib/settings";
 import SettingsForm from "@/components/admin/SettingsForm";
+import HeroImageForm from "@/components/admin/HeroImageForm";
 
 export default async function SettingsPage() {
   const supabase = supabaseServer();
-  const number = await getWhatsAppNumber(supabase);
+  const [number, hero] = await Promise.all([getWhatsAppNumber(supabase), getHeroImage(supabase)]);
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold tracking-tightest">Settings</h1>
-      <SettingsForm initialNumber={number} />
+      <h1 className="mb-8 text-3xl tracking-tightest">Settings</h1>
+      <div className="space-y-12">
+        <SettingsForm initialNumber={number} />
+        <HeroImageForm initialUrl={hero} />
+      </div>
     </div>
   );
 }

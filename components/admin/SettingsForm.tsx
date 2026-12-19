@@ -33,12 +33,12 @@ export default function SettingsForm({ initialNumber }: { initialNumber: string 
   return (
     <form onSubmit={submit} className="max-w-md space-y-4">
       <div>
-        <label className="mb-1.5 block text-[13px] text-content-secondary">WhatsApp number</label>
+        <label htmlFor="wa" className="mb-1.5 block text-[13px] text-content-secondary">WhatsApp number</label>
         <input
-          inputMode="tel"
+          id="wa" inputMode="tel"
           value={number}
           onChange={(e) => setNumber(e.target.value)}
-          placeholder="94771234567"
+          placeholder="94771234567…" name="whatsapp" autoComplete="off" spellCheck={false}
           className="input"
         />
         <p className="mt-2 text-[12px] leading-relaxed text-content-secondary">

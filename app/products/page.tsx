@@ -14,12 +14,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: { c
   const { data: products } = await query;
 
   return (
-    <div className="container-apple py-10 md:py-16">
-      <p className="eyebrow">Collection</p>
-      <h1 className="mt-4 text-5xl text-walnut md:text-7xl">The Collection</h1>
+    <div className="container-apple pb-20 pt-28 md:pb-32 md:pt-40">
+      <h1 className="text-[clamp(3rem,9vw,7.5rem)] text-content">Collection.</h1>
 
       {categories && categories.length > 0 && (
-        <div className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-1 md:mx-0 md:flex-wrap md:px-0 [scrollbar-width:none]">
+        <div className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0 no-scrollbar">
           <Pill href="/products" label="All" active={!searchParams.category} />
           {(categories as Category[]).map((c) => (
             <Pill key={c.id} href={`/products?category=${c.slug}`} label={c.name} active={searchParams.category === c.slug} />
@@ -42,7 +41,7 @@ function Pill({ href, label, active }: { href: string; label: string; active: bo
   return (
     <Link
       href={href}
-      className={`whitespace-nowrap rounded-full border px-4 py-2 text-[14px] transition ${
+      className={`whitespace-nowrap rounded-full border px-5 py-2.5 text-[14px] transition-colors ${
         active
           ? "border-walnut bg-walnut text-surface-light"
           : "border-hairline text-content-secondary hover:border-content dark:border-hairline-dark"

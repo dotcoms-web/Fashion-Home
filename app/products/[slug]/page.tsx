@@ -25,10 +25,10 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   return (
     <div className="pb-28 md:pb-0">
-      <div className="mx-auto grid max-w-[1200px] gap-6 md:grid-cols-2 md:gap-14 md:px-10 md:py-10">
+      <div className="mx-auto grid max-w-[1200px] gap-6 md:grid-cols-2 md:gap-14 md:px-10 md:pb-16 md:pt-28">
         {/* Photos: full-bleed swipe strip on mobile, stacked grid on desktop */}
         <div>
-          <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto md:hidden [scrollbar-width:none]">
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto md:hidden">
             {images.length === 0 && <div className="aspect-square w-full bg-black/[0.04]" />}
             {images.map((img, i) => (
               <div key={img} className="relative aspect-square w-full shrink-0 snap-center bg-black/[0.03]">
@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
           </div>
           <div className="hidden space-y-4 md:block">
             {images.map((img, i) => (
-              <div key={img} className="relative aspect-square overflow-hidden rounded-2xl bg-black/[0.03] dark:bg-white/[0.04]">
+              <div key={img} className="relative aspect-square overflow-hidden rounded-[28px] bg-sand">
                 <Image src={img} alt={`${p.name} ${i + 1}`} fill sizes="50vw" className="object-cover" priority={i === 0} />
               </div>
             ))}
@@ -50,13 +50,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
           )}
         </div>
 
-        <div className="px-6 md:sticky md:top-24 md:h-fit md:px-0">
+        <div className="px-6 md:sticky md:top-28 md:h-fit md:px-0">
           {p.categories?.name && (
-            <p className="text-[12px] uppercase tracking-wideish text-content-secondary">{p.categories.name}</p>
+            <p className="eyebrow">{p.categories.name}</p>
           )}
-          <h1 className="mt-2 text-5xl leading-none text-walnut md:text-6xl">{p.name}</h1>
+          <h1 className="mt-2 text-[clamp(2.5rem,5vw,4.25rem)] text-content">{p.name}</h1>
           {p.price != null && (
-            <p className="mt-4 text-xl text-walnut">
+            <p className="mt-4 text-xl tabular-nums text-content">
               {p.currency} {Number(p.price).toLocaleString()}
             </p>
           )}

@@ -16,3 +16,9 @@ export function normalizeWhatsAppNumber(input: string) {
   if (digits.startsWith("0")) digits = "94" + digits.slice(1);
   return digits;
 }
+
+/** Hero photo URL uploaded in the admin Settings page (empty if none). */
+export async function getHeroImage(supabase: SupabaseClient) {
+  const { data } = await supabase.from("settings").select("value").eq("key", "hero_image").maybeSingle();
+  return data?.value || "";
+}
