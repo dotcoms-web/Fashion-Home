@@ -17,11 +17,11 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="container-apple flex min-h-[80vh] flex-col items-center justify-center text-center">
+      <section className="container-apple flex min-h-[75svh] flex-col items-center justify-center text-center">
         <p className="mb-5 text-[13px] uppercase tracking-wideish text-content-secondary">
           Fashion Home
         </p>
-        <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tightest md:text-7xl">
+        <h1 className="max-w-3xl text-[44px] font-semibold leading-[1.05] tracking-tightest md:text-7xl">
           Furniture, considered.
         </h1>
         <p className="mt-6 max-w-md text-[17px] text-content-secondary">
@@ -49,7 +49,7 @@ export default async function HomePage() {
               See all →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 md:grid-cols-4">
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

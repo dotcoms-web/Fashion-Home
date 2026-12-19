@@ -1,18 +1,21 @@
 "use client";
 
 import type { Product } from "@/types";
-import { buildOwnerShareLink } from "@/lib/whatsapp";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export default function ShareButton({ product }: { product: Product }) {
+export default function ShareButton({ product, number }: { product: Product; number: string }) {
+  function share() {
+    // Opens WhatsApp so the owner can pick a chat; the message already holds the product link.
+    const href = buildWhatsAppLink({ product, number: "", siteUrl: window.location.origin });
+    window.open(href, "_blank", "noopener,noreferrer");
+  }
   return (
-    <a
-      href={buildOwnerShareLink(product)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="rounded-full bg-[#25D366]/10 px-4 py-2 text-[13px] font-medium text-[#128C4A] transition hover:bg-[#25D366]/20"
-      title="Open WhatsApp with this product's link pre-filled"
+    <button
+      onClick={share}
+      className="btn-small bg-[#25D366]/10 text-[#128C4A] hover:bg-[#25D366]/20"
+      title="Open WhatsApp with this product's link ready to send"
     >
       Share
-    </a>
+    </button>
   );
 }

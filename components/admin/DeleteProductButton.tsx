@@ -16,7 +16,7 @@ export default function DeleteProductButton({ id }: { id: string }) {
   return (
     <button
       onClick={handleDelete}
-      className="text-[13px] text-red-500/80 transition hover:text-red-500"
+      className="btn-small text-red-500"
     >
       Delete
     </button>

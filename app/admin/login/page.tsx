@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-hairline bg-transparent px-3 py-2.5 text-[14px] outline-none focus:border-accent dark:border-hairline-dark"
+              className="input mt-1"
             />
           </div>
           <div>
@@ -68,7 +68,7 @@ export default function AdminLoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-hairline bg-transparent px-3 py-2.5 text-[14px] outline-none focus:border-accent dark:border-hairline-dark"
+              className="input mt-1"
             />
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-6 w-full rounded-full bg-content py-3 text-[14px] font-medium text-content-inverse transition hover:opacity-85 disabled:opacity-50 dark:bg-content-inverse dark:text-content"
+          className="btn-primary mt-6"
         >
           {loading ? "Signing in…" : "Sign in"}
         </button>

@@ -111,7 +111,7 @@ export default function ProductForm({
         />
       </Field>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-[1fr_6rem] gap-4">
         <Field label="Price">
           <input
             type="number"
@@ -166,7 +166,7 @@ export default function ProductForm({
           <p className="mt-1 text-[12px] text-content-secondary">Uploading…</p>
         )}
         {images.length > 0 && (
-          <div className="mt-3 grid grid-cols-4 gap-3">
+          <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
             {images.map((img) => (
               <div
                 key={img}
@@ -176,7 +176,7 @@ export default function ProductForm({
                 <button
                   type="button"
                   onClick={() => removeImage(img)}
-                  className="absolute right-1 top-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white opacity-0 transition group-hover:opacity-100"
+                  className="absolute right-1 top-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white transition md:opacity-0 md:group-hover:opacity-100"
                 >
                   Remove
                 </button>
@@ -210,25 +210,10 @@ export default function ProductForm({
       <button
         type="submit"
         disabled={saving || uploading}
-        className="rounded-full bg-content px-6 py-3 text-[14px] font-medium text-content-inverse transition hover:opacity-85 disabled:opacity-50 dark:bg-content-inverse dark:text-content"
+        className="btn-primary sm:w-auto"
       >
         {saving ? "Saving…" : product ? "Save changes" : "Create product"}
       </button>
-
-      <style jsx global>{`
-        .input {
-          width: 100%;
-          border-radius: 0.5rem;
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          background: transparent;
-          padding: 0.6rem 0.75rem;
-          font-size: 14px;
-          outline: none;
-        }
-        .input:focus {
-          border-color: #c9a876;
-        }
-      `}</style>
     </form>
   );
 }
