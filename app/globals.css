@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root { color-scheme: light; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+html, body { overflow-x: clip; max-width: 100%; }
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: rgba(23,59,44,0.14); text-size-adjust: 100%; }
 body { @apply bg-surface-light font-sans text-content antialiased; font-feature-settings: "ss01", "cv11"; }
 h1, h2, h3 { text-wrap: balance; letter-spacing: -0.035em; font-weight: 500; line-height: 1.02; }
@@ -14,6 +15,16 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 .container-apple { @apply mx-auto w-full max-w-[1400px] px-5 md:px-10; }
 
 @layer components {
+  /* ---------- Type scale (Outfit) ----------
+     display  hero only          600  lh .98  tracking -0.04em   52px phone -> 128px desktop
+     h1       section headings   500  lh 1.02 tracking -0.035em  40px -> 96px
+     lead     intro paragraphs   400  lh 1.5                     17px -> 20px
+     body     paragraphs         400  lh 1.6                     16px
+     eyebrow  small labels       500  uppercase, 0.22em tracking 12px                       */
+  .type-display { font-size: clamp(3.25rem, 14vw, 5.5rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 600; }
+  .type-h1 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; }
+  .type-lead { font-size: 1.0625rem; line-height: 1.5; }
+  @media (min-width: 768px) { .type-display { font-size: clamp(5rem, 9.5vw, 8rem); } .type-lead { font-size: 1.25rem; } }
   .input { @apply w-full rounded-xl border border-hairline bg-white/50 px-3.5 py-3 text-base focus-visible:border-walnut focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-walnut/30 md:py-2.5 md:text-[14px]; }
   .btn-primary { @apply inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-brand px-7 text-[15px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50; }
   .btn-ghost { @apply inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-7 text-[15px] font-medium text-walnut ring-1 ring-inset ring-walnut/30 transition-[background-color,color,transform] duration-300 hover:bg-walnut hover:text-surface-light active:scale-[0.98]; }
@@ -25,7 +36,7 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
      inner rim light, soft coloured depth shadow, and a sheen that follows the pointer. */
   .glass, .glass-dark { position: relative; isolation: isolate; --mx: 28%; --my: 0%; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
   .glass {
-    background: linear-gradient(135deg, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0.30) 100%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.46) 100%);
     -webkit-backdrop-filter: blur(22px) saturate(1.8) brightness(1.05); backdrop-filter: blur(22px) saturate(1.8) brightness(1.05);
     box-shadow: inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(23,59,44,0.08), inset 0 0 0 1px rgba(255,255,255,0.55), inset 0 0 26px rgba(255,255,255,0.28), 0 12px 32px -12px rgba(23,59,44,0.30), 0 1px 3px rgba(23,59,44,0.10);
   }

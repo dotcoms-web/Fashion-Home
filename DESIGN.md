@@ -19,10 +19,20 @@ Forest & Terracotta: a clean warm-white base, deep forest for depth, one vivid t
 The original brown logo is kept as supplied.
 
 ## 3. Typography Rules
-One family, Outfit. Headlines are medium weight (500) with tight tracking (-0.035em) and a line height
-near 1.0, sized with `clamp()` so they scale from phone to desktop. Body is 16-17px, regular, generous
-line height, capped at about 65 characters. Small labels are uppercase with wide tracking. Numbers in
-prices and steps use tabular figures. Headlines use `text-wrap: balance`.
+Family: **Outfit** only (weights 300-600), with system sans as fallback.
+
+| Style | Use | Size (phone to desktop) | Weight | Line height | Tracking |
+|---|---|---|---|---|---|
+| Display | Hero headline only | 52px to 128px | 600 (second line 300) | 0.98 | -0.04em |
+| H1 | Section headings | 40px to 96px | 500 | 1.02 | -0.035em |
+| Product title | Chapters, product page | 44px to 120px | 500 | 1.02 | -0.035em |
+| Lead | Intro paragraphs | 17px to 20px | 400 | 1.5 | 0 |
+| Body | Paragraphs | 16-17px | 400 | 1.6 | 0 |
+| Eyebrow | Small labels | 12px uppercase | 500 | 1.4 | 0.22em |
+
+Rules: headings use `text-wrap: balance`; paragraphs `text-wrap: pretty` and stay under ~65 characters per line;
+prices and steps use tabular numerals; weight contrast (600 against 300), not a second color, creates hierarchy over
+photos. Text over photos is always white on a dark gradient strong enough to reach 4.5:1.
 
 ## 4. Component Stylings
 - **Buttons:** Pill-shaped, minimum 48px tall. Primary is solid Terracotta with white text; secondary is an outlined pill. Press feedback is a 2% scale-down.

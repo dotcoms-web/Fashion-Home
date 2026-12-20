@@ -65,7 +65,7 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/25" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,18,14,0.86)_0%,rgba(10,18,14,0.5)_36%,rgba(10,18,14,0.12)_68%,rgba(10,18,14,0.28)_100%)]" />
 
           {first && (
             <Link href={`/products/${first.slug}`} className="glass-dark absolute right-4 top-[88px] hidden items-center gap-4 rounded-full py-2 pl-6 pr-2 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:flex md:right-8 md:top-[104px]">
@@ -77,20 +77,23 @@ export default async function HomePage() {
             </Link>
           )}
 
-          <div data-hero-content className="relative z-10 mt-auto w-full px-5 pb-7 md:px-12 md:pb-12">
-            <div className="grid items-end gap-6 md:grid-cols-12 md:gap-8">
-              <h1 className="text-[clamp(3.4rem,9.5vw,8rem)] md:col-span-8">
-                <span className="block"><Words text="Furniture," start={120} /></span>
-                <span className="block text-accent"><Words text="considered." start={300} /></span>
-              </h1>
-              <div className="fade-up md:col-span-4 md:pb-3" style={{ ["--d" as string]: "450ms" }}>
-                <p className="max-w-sm text-[17px] leading-snug text-white/85 md:text-[19px]">Sofas and pieces made to be lived with, not just looked at.</p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link href="/products" className="inline-flex min-h-[48px] items-center rounded-full bg-brand px-7 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
+          <div data-hero-content className="relative z-10 mt-auto w-full px-5 pb-6 md:px-12 md:pb-12">
+            <div className="grid items-end gap-6 md:grid-cols-12 md:gap-10">
+              <div className="md:col-span-8">
+                <p className="fade-up eyebrow !text-white/80" style={{ ["--d" as string]: "100ms" }}>Fashion Home &middot; Furniture</p>
+                <h1 className="type-display mt-4 text-white">
+                  <span className="block"><Words text="Furniture," start={150} /></span>
+                  <span className="block font-light text-white/90"><Words text="considered." start={330} /></span>
+                </h1>
+              </div>
+              <div className="fade-up md:col-span-4 md:pb-2" style={{ ["--d" as string]: "500ms" }}>
+                <p className="type-lead max-w-[30ch] text-white/90">Sofas and pieces made to be lived with, not just looked at.</p>
+                <div className="mt-6 flex items-center gap-3">
+                  <Link href="/products" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-brand px-7 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98] sm:flex-none">
                     Explore the Collection
                   </Link>
-                  <a href={waHref} target="_blank" rel="noopener noreferrer" className="glass-dark inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]">
-                    <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="glass-dark inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:w-auto sm:px-6">
+                    <WhatsAppIcon className="h-5 w-5" /> <span className="hidden sm:inline">WhatsApp</span>
                   </a>
                 </div>
               </div>

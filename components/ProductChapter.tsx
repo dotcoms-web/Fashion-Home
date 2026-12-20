@@ -68,7 +68,7 @@ export default function ProductChapter({ product, dark, number, siteUrl }: { pro
         </Reveal>
       </div>
 
-      <div ref={wrap} className="relative h-[72svh] md:h-[88svh]">
+      <div ref={wrap} className="relative h-[72svh] overflow-hidden md:h-[88svh]">
         <div ref={frame} className="absolute inset-0" style={{ clipPath: "inset(0 4% 0 4% round 28px)" }}>
           <Link href={`/products/${product.slug}`} aria-label={`View ${product.name}`} className="absolute inset-0 block">
             <div ref={photo} className="absolute inset-0" style={{ transform: "scale(1.14)" }}>
