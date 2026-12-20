@@ -5,7 +5,7 @@ import { getSiteUrl } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import ScrollWords from "@/components/ScrollWords";
 import HeroShop, { type ShopSpot } from "@/components/HeroShop";
-import ProductChapter from "@/components/ProductChapter";
+import ProductShowcase from "@/components/ProductShowcase";
 import CategoryTiles, { type Tile } from "@/components/CategoryTiles";
 import Image from "next/image";
 import { ArrowRight, WhatsAppIcon } from "@/components/Icons";
@@ -100,11 +100,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* PRODUCT CHAPTERS: one featured piece per screen */}
+      {/* FEATURED PRODUCTS */}
+      {products.length > 0 && (
+        <section className="container-apple pb-10 pt-24 md:pb-14 md:pt-40">
+          <Reveal>
+            <p className="eyebrow">Featured</p>
+            <h2 className="type-h1 mt-4 text-content">Pieces we love.</h2>
+          </Reveal>
+        </section>
+      )}
       {products.map((p, i) => (
-        <ProductChapter
+        <ProductShowcase
           key={p.id}
-          product={{ name: p.name, slug: p.slug, price: p.price, currency: p.currency, category: p.categories?.name, image: p.images?.[0] }}
+          product={{ name: p.name, slug: p.slug, price: p.price, currency: p.currency, category: p.categories?.name, description: p.description, images: p.images ?? [] }}
+          index={i}
+          total={products.length}
           dark={i % 2 === 1}
           number={number}
           siteUrl={siteUrl}
