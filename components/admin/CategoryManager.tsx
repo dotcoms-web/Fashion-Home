@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { revalidateSite } from "@/lib/revalidate";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { Category } from "@/types";
 
@@ -26,6 +27,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
     setBusy(false);
     if (error) return setError(error.message.includes("duplicate") ? "That category already exists." : error.message);
     setName("");
+    await revalidateSite();
     router.refresh();
   }
 
@@ -37,6 +39,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
     setBusy(false);
     if (error) return setError(error.message.includes("duplicate") ? "That category already exists." : error.message);
     setEditingId(null);
+    await revalidateSite();
     router.refresh();
   }
 
@@ -44,6 +47,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
     if (!confirm(`Delete "${c.name}"? Its products will become uncategorised.`)) return;
     const { error } = await supabase.from("categories").delete().eq("id", c.id);
     if (error) return setError(error.message);
+    await revalidateSite();
     router.refresh();
   }
 

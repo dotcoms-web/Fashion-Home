@@ -1,23 +1,31 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { supabaseServer } from "@/lib/supabase/server";
+import { supabasePublic } from "@/lib/supabase/public";
 import { getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import StickyEnquire from "@/components/StickyEnquire";
 import Reveal from "@/components/Reveal";
 import type { Product } from "@/types";
 
+export const revalidate = 60;
+
+// Pre-build every published product; new products are built on first visit, then cached.
+export async function generateStaticParams() {
+  const { data } = await supabasePublic().from("products").select("slug").eq("is_published", true);
+  return (data ?? []).map((p: { slug: string }) => ({ slug: p.slug }));
+}
+
 export default async function ProductPage({ params }: { params: { slug: string } }) {
-  const supabase = supabaseServer();
+  const supabase = supabasePublic();
   const { data: product } = await supabase.from("products").select("*, categories(*)").eq("slug", params.slug).eq("is_published", true).single();
   if (!product) return notFound();
 
   const p = product as Product;
   const images = p.images ?? [];
   const number = await getWhatsAppNumber(supabase);
-  const href = buildWhatsAppLink({ product: p, number, siteUrl: getSiteUrl() });
+  const siteUrl = getSiteUrl();
+  const mini = { name: p.name, slug: p.slug, price: p.price, currency: p.currency };
   const price = p.price != null ? `${p.currency}\u00A0${Number(p.price).toLocaleString()}` : "";
 
   return (
@@ -26,7 +34,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         {p.categories?.name && <p className="eyebrow">{p.categories.name}</p>}
         <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
         {price && <p className="mt-5 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
-        <WhatsAppButton href={href} className="mt-8" />
+        <WhatsAppButton product={mini} number={number} siteUrl={siteUrl} className="mt-8" />
       </header>
 
       {/* Mobile: swipe strip. Desktop: big lead photo, then a two-up grid. */}
@@ -71,7 +79,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </section>
       )}
 
-      <StickyEnquire name={p.name} price={price} href={href} />
+      <StickyEnquire product={mini} number={number} siteUrl={siteUrl} price={price} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { revalidateSite } from "@/lib/revalidate";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -96,6 +97,7 @@ export default function ProductForm({
       return;
     }
 
+    await revalidateSite();
     router.push("/admin");
     router.refresh();
   }

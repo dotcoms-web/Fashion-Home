@@ -1,53 +1,19 @@
-import Link from "next/link";
-import { supabaseServer } from "@/lib/supabase/server";
-import ProductCard from "@/components/ProductCard";
+import { supabasePublic } from "@/lib/supabase/public";
+import ProductGrid from "@/components/ProductGrid";
 import type { Category, Product } from "@/types";
 
-export default async function ProductsPage({ searchParams }: { searchParams: { category?: string } }) {
-  const supabase = supabaseServer();
-  const { data: categories } = await supabase.from("categories").select("*").order("name");
+export const revalidate = 60;
 
-  // !inner makes the category filter actually filter products (not just the joined row)
-  const select = searchParams.category ? "*, categories!inner(*)" : "*, categories(*)";
-  let query = supabase.from("products").select(select).eq("is_published", true).order("created_at", { ascending: false });
-  if (searchParams.category) query = query.eq("categories.slug", searchParams.category);
-  const { data: products } = await query;
-
+export default async function ProductsPage() {
+  const supabase = supabasePublic();
+  const [{ data: categories }, { data: products }] = await Promise.all([
+    supabase.from("categories").select("*").order("name"),
+    supabase.from("products").select("*, categories(*)").eq("is_published", true).order("created_at", { ascending: false }),
+  ]);
   return (
     <div className="container-apple pb-20 pt-28 md:pb-32 md:pt-40">
       <h1 className="text-[clamp(3rem,9vw,7.5rem)] text-content">Collection.</h1>
-
-      {categories && categories.length > 0 && (
-        <div className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0 no-scrollbar">
-          <Pill href="/products" label="All" active={!searchParams.category} />
-          {(categories as Category[]).map((c) => (
-            <Pill key={c.id} href={`/products?category=${c.slug}`} label={c.name} active={searchParams.category === c.slug} />
-          ))}
-        </div>
-      )}
-
-      <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 md:mt-12 md:grid-cols-3 lg:grid-cols-4">
-        {(products as unknown as Product[] | null)?.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
-      </div>
-
-      {products?.length === 0 && (
-        <p className="mt-16 text-center text-content-secondary">No products here yet — check back soon.</p>
-      )}
+      <ProductGrid products={(products ?? []) as Product[]} categories={(categories ?? []) as Category[]} />
     </div>
-  );
-}
-
-function Pill({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      className={`whitespace-nowrap rounded-full border px-5 py-2.5 text-[14px] transition-colors ${
-        active
-          ? "border-walnut bg-walnut text-surface-light"
-          : "border-hairline text-content-secondary hover:border-content dark:border-hairline-dark"
-      }`}
-    >
-      {label}
-    </Link>
   );
 }

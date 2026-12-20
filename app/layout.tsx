@@ -4,7 +4,7 @@ import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import { supabaseServer } from "@/lib/supabase/server";
+import { supabasePublic } from "@/lib/supabase/public";
 import { getWhatsAppNumber } from "@/lib/settings";
 
 const font = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-sans", display: "swap" });
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FAF1E8", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const whatsapp = await getWhatsAppNumber(supabaseServer());
+  const whatsapp = await getWhatsAppNumber(supabasePublic());
   return (
     <html lang="en" className={font.variable}>
       <body>

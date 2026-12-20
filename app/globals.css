@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root { color-scheme: light; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: rgba(94,68,41,0.14); text-size-adjust: 100%; }
 body { @apply bg-surface-light font-sans text-content antialiased; font-feature-settings: "ss01", "cv11"; }
 h1, h2, h3 { text-wrap: balance; letter-spacing: -0.035em; font-weight: 500; line-height: 1.02; }
 p { text-wrap: pretty; }
@@ -26,7 +26,7 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 }
 
 /* ---------- Motion (transform + opacity only) ---------- */
-.reveal { opacity: 0; transform: translateY(36px) scale(0.985); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); will-change: transform, opacity; }
+.reveal { opacity: 0; transform: translateY(36px) scale(0.985); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms) }
 .reveal.in { opacity: 1; transform: none; }
 
 .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
@@ -49,3 +49,5 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal, .word, .fade-up, .menu-item { opacity: 1 !important; transform: none !important; }
 }
+
+.chapter-over:focus-within { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }

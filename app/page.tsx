@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { supabaseServer } from "@/lib/supabase/server";
+import { supabasePublic } from "@/lib/supabase/public";
 import { getHeroImage, getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Reveal from "@/components/Reveal";
 import ScrollWords from "@/components/ScrollWords";
 import HeroMedia from "@/components/HeroMedia";
@@ -29,8 +28,10 @@ const steps = [
   ["Chat With Us", "We reply with details, availability and delivery."],
 ];
 
+export const revalidate = 60;
+
 export default async function HomePage() {
-  const supabase = supabaseServer();
+  const supabase = supabasePublic();
   const [{ data: featured }, { data: categories }, { data: covers }, number, hero] = await Promise.all([
     supabase.from("products").select("*, categories(*)").eq("is_published", true).eq("is_featured", true).order("created_at", { ascending: false }).limit(3),
     supabase.from("categories").select("*").order("name"),
@@ -57,7 +58,7 @@ export default async function HomePage() {
           <span className="block text-content"><Words text="Furniture," start={120} /></span>
           <span className="block text-accent-mid"><Words text="considered." start={300} /></span>
         </h1>
-        <div className="fade-up" style={{ ["--d" as string]: "750ms" }}>
+        <div className="fade-up" style={{ ["--d" as string]: "450ms" }}>
           <p className="mx-auto mt-7 max-w-md text-[19px] leading-snug text-content-secondary md:text-[22px]">
             Sofas and pieces made to be lived with, not just looked at.
           </p>
@@ -70,7 +71,7 @@ export default async function HomePage() {
             </a>
           </div>
         </div>
-        <div className="fade-up mt-12 md:mt-20" style={{ ["--d" as string]: "950ms" }}>
+        <div className="fade-up mt-12 md:mt-20" style={{ ["--d" as string]: "650ms" }}>
           <HeroMedia src={hero || undefined} chipLabel={first ? `Featured: ${first.name}` : "Explore the collection"} chipHref={first ? `/products/${first.slug}` : "/products"} />
         </div>
       </section>
@@ -90,9 +91,10 @@ export default async function HomePage() {
       {products.map((p, i) => (
         <ProductChapter
           key={p.id}
-          product={p}
+          product={{ name: p.name, slug: p.slug, price: p.price, currency: p.currency, category: p.categories?.name, image: p.images?.[0] }}
           dark={i % 2 === 1}
-          waHref={number ? buildWhatsAppLink({ product: p, number, siteUrl }) : `/products/${p.slug}`}
+          number={number}
+          siteUrl={siteUrl}
         />
       ))}
       {products.length > 0 && (

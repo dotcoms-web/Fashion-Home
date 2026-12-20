@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import EnquireLink from "@/components/EnquireLink";
 import { WhatsAppIcon } from "@/components/Icons";
 
+type P = { name: string; slug: string; price: number | null; currency: string };
+
 /** Glass bar that slides up once you scroll past the product header. */
-export default function StickyEnquire({ name, price, href }: { name: string; price: string; href: string }) {
+export default function StickyEnquire({ product, number, siteUrl, price }: { product: P; number: string; siteUrl: string; price: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 380);
@@ -20,12 +23,12 @@ export default function StickyEnquire({ name, price, href }: { name: string; pri
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium leading-tight text-content">{name}</p>
+        <p className="truncate text-[15px] font-medium leading-tight text-content">{product.name}</p>
         {price && <p className="text-[13px] tabular-nums text-content-secondary">{price}</p>}
       </div>
-      <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-walnut px-6 text-[14px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-content active:scale-[0.98]">
+      <EnquireLink product={product} number={number} siteUrl={siteUrl} tabIndex={show ? 0 : -1} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-walnut px-6 text-[14px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-content active:scale-[0.98]">
         <WhatsAppIcon className="h-4 w-4" /> Enquire
-      </a>
+      </EnquireLink>
     </div>
   );
 }

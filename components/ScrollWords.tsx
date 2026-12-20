@@ -28,19 +28,19 @@ export default function ScrollWords({ text, className = "" }: { text: string; cl
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    let listening = false;
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !listening) { listening = true; window.addEventListener("scroll", on, { passive: true }); on(); }
+      else if (!en.isIntersecting && listening) { listening = false; window.removeEventListener("scroll", on); }
+    }, { rootMargin: "100px 0px" });
+    io.observe(el);
+    return () => { io.disconnect(); window.removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   return (
     <p ref={ref} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} data-w style={{ opacity: 0.16 }} className="transition-opacity duration-150">{w} </span>
+        <span key={i} data-w style={{ opacity: 0.16 }}>{w} </span>
       ))}
     </p>
   );
