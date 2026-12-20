@@ -4,10 +4,11 @@ import { getHeroImage, getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import ScrollWords from "@/components/ScrollWords";
-import HeroMedia from "@/components/HeroMedia";
+import HeroCard from "@/components/HeroCard";
 import ProductChapter from "@/components/ProductChapter";
 import CategoryTiles, { type Tile } from "@/components/CategoryTiles";
-import { ArrowRight } from "@/components/Icons";
+import Image from "next/image";
+import { ArrowRight, WhatsAppIcon } from "@/components/Icons";
 import type { Category, Product } from "@/types";
 
 function Words({ text, start = 0 }: { text: string; start?: number }) {
@@ -47,33 +48,55 @@ export default async function HomePage() {
   (covers ?? []).forEach((p: { category_id: string | null; images: string[] | null }) => {
     if (p.category_id && p.images?.[0] && !coverByCategory.has(p.category_id)) coverByCategory.set(p.category_id, p.images[0]);
   });
-  const tiles: Tile[] = ((categories ?? []) as Category[]).map((c) => ({ name: c.name, slug: c.slug, image: coverByCategory.get(c.id) }));
+  const tiles: Tile[] = ((categories ?? []) as Category[]).map((c) => ({ name: c.name, slug: c.slug, image: c.image_url || coverByCategory.get(c.id) }));
   const first = products[0];
 
   return (
     <div>
-      {/* HERO */}
-      <section className="container-apple pb-6 pt-32 text-center md:pb-10 md:pt-44">
-        <h1 className="text-[clamp(3.5rem,12.5vw,10.5rem)]">
-          <span className="block text-content"><Words text="Furniture," start={120} /></span>
-          <span className="block text-accent-mid"><Words text="considered." start={300} /></span>
-        </h1>
-        <div className="fade-up" style={{ ["--d" as string]: "450ms" }}>
-          <p className="mx-auto mt-7 max-w-md text-[19px] leading-snug text-content-secondary md:text-[22px]">
-            Sofas and pieces made to be lived with, not just looked at.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            <Link href="/products" className="inline-flex min-h-[48px] items-center rounded-full bg-brand px-8 text-[16px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
-              Explore the Collection
-            </Link>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-1.5 text-[16px] font-medium text-walnut transition-opacity hover:opacity-70">
-              Chat on WhatsApp <ArrowRight />
-            </a>
+      {/* HERO: the photo is the hero. Headline sits over it; glass floats on top. */}
+      <section className="p-3 md:p-4">
+        <HeroCard className="relative flex h-[calc(100svh-1.5rem)] min-h-[560px] overflow-hidden rounded-[32px] bg-surface-dark text-white will-change-transform md:h-[calc(100svh-2rem)] md:rounded-[48px]">
+          <div data-parallax className="absolute inset-0">
+            {hero ? (
+              <Image src={hero} alt="Fashion Home showroom" fill priority sizes="100vw" className="scale-in object-cover" />
+            ) : (
+              <div className="h-full w-full bg-[radial-gradient(90%_80%_at_72%_18%,#2E6B52_0%,#173B2C_55%,#0E261C_100%)]">
+                <Image src="/logo-mark-light.png" alt="" width={520} height={470} priority className="absolute right-[8%] top-[22%] w-48 opacity-20 md:w-80" />
+              </div>
+            )}
           </div>
-        </div>
-        <div className="fade-up mt-12 md:mt-20" style={{ ["--d" as string]: "650ms" }}>
-          <HeroMedia src={hero || undefined} chipLabel={first ? `Featured: ${first.name}` : "Explore the collection"} chipHref={first ? `/products/${first.slug}` : "/products"} />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/25" />
+
+          {first && (
+            <Link href={`/products/${first.slug}`} className="glass-dark absolute right-4 top-[88px] hidden items-center gap-4 rounded-full py-2 pl-6 pr-2 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:flex md:right-8 md:top-[104px]">
+              <span className="text-left">
+                <span className="block text-[11px] uppercase tracking-[0.18em] opacity-80">Featured</span>
+                <span className="block text-[15px] font-medium leading-tight">{first.name}</span>
+              </span>
+              <span className="glass-dark flex h-11 w-11 items-center justify-center rounded-full"><ArrowRight className="h-5 w-5" /></span>
+            </Link>
+          )}
+
+          <div data-hero-content className="relative z-10 mt-auto w-full px-5 pb-7 md:px-12 md:pb-12">
+            <div className="grid items-end gap-6 md:grid-cols-12 md:gap-8">
+              <h1 className="text-[clamp(3.4rem,9.5vw,8rem)] md:col-span-8">
+                <span className="block"><Words text="Furniture," start={120} /></span>
+                <span className="block text-accent"><Words text="considered." start={300} /></span>
+              </h1>
+              <div className="fade-up md:col-span-4 md:pb-3" style={{ ["--d" as string]: "450ms" }}>
+                <p className="max-w-sm text-[17px] leading-snug text-white/85 md:text-[19px]">Sofas and pieces made to be lived with, not just looked at.</p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link href="/products" className="inline-flex min-h-[48px] items-center rounded-full bg-brand px-7 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
+                    Explore the Collection
+                  </Link>
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" className="glass-dark inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                    <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </HeroCard>
       </section>
 
       {/* STATEMENT (dark) */}
@@ -128,16 +151,22 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      {/* CTA */}
+      {/* CTA: WhatsApp greens */}
       <section className="container-apple pb-5 md:pb-8">
         <Reveal>
-          <div className="grid items-end gap-8 rounded-[32px] bg-surface-dark px-6 py-14 text-surface-light md:grid-cols-12 md:rounded-[44px] md:px-14 md:py-24">
-            <h2 className="text-[clamp(2.5rem,7vw,6rem)] md:col-span-8">Found something you love?</h2>
-            <div className="md:col-span-4 md:pb-2">
-              <p className="max-w-xs text-[17px] leading-relaxed text-surface-light/70">Message us on WhatsApp and we&rsquo;ll take it from there.</p>
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-surface-light px-8 text-[15px] font-medium text-walnut transition-[background-color,transform] duration-300 hover:bg-accent active:scale-[0.98] sm:w-auto">
-                Chat on WhatsApp
-              </a>
+          <div
+            className="relative isolate overflow-hidden rounded-[32px] px-6 py-14 text-white md:rounded-[44px] md:px-14 md:py-24"
+            style={{ background: "radial-gradient(75% 95% at 96% 120%, #25D366 0%, rgba(37,211,102,0) 62%), radial-gradient(55% 80% at 0% -10%, #128C7E 0%, rgba(18,140,126,0) 70%), #075E54" }}
+          >
+            <WhatsAppIcon className="float-slow pointer-events-none absolute -bottom-20 -right-12 -z-10 h-[400px] w-[400px] text-white/[0.13] md:-bottom-28 md:-right-8 md:h-[560px] md:w-[560px]" />
+            <div className="relative grid items-end gap-8 md:grid-cols-12">
+              <h2 className="text-[clamp(2.5rem,7vw,6rem)] md:col-span-8">Found something you love?</h2>
+              <div className="md:col-span-4 md:pb-2">
+                <p className="max-w-xs text-[17px] leading-relaxed text-white/90">Message us on WhatsApp and we&rsquo;ll take it from there.</p>
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-8 text-[15px] font-medium text-[#075E54] transition-[background-color,transform] duration-300 hover:bg-[#DCF8C6] active:scale-[0.98] sm:w-auto">
+                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Chat on WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

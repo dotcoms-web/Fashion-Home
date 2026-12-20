@@ -69,6 +69,9 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 .scale-in { transform: scale(1.12); animation: scaleIn 1.8s var(--ease) forwards; }
 @keyframes scaleIn { to { transform: scale(1); } }
 
+.float-slow { animation: floaty 10s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translate3d(0,0,0) rotate(-3deg); } 50% { transform: translate3d(0,-16px,0) rotate(2deg); } }
+
 .menu-item { opacity: 0; transform: translateY(20px); animation: fadeUp 0.7s var(--ease) forwards; animation-delay: var(--d, 0ms); }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
 
