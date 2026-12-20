@@ -25,11 +25,11 @@ export default function NavBar({ whatsapp }: { whatsapp: string }) {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-3 z-40 px-3 pt-[env(safe-area-inset-top)] md:top-4">
-      <nav aria-label="Main" className="glass mx-auto flex h-14 max-w-[1100px] items-center justify-between rounded-full pl-4 pr-2 md:pl-6">
+    <header className="fixed inset-x-0 top-2 z-40 px-3 pt-[env(safe-area-inset-top)] md:top-4">
+      <nav aria-label="Main" className="glass mx-auto flex h-12 max-w-[1100px] md:h-14 items-center justify-between rounded-full pl-4 pr-2 md:pl-6">
         <Link href="/" className="flex items-center gap-2.5 rounded-full" aria-label="Fashion Home, home">
-          <Image src="/logo-mark.png" alt="" width={44} height={40} className="h-7 w-auto" priority />
-          <span translate="no" className="text-[13px] font-semibold uppercase tracking-[0.2em] text-walnut">Fashion Home</span>
+          <Image src="/logo-mark.png" alt="" width={44} height={40} className="h-6 w-auto md:h-7" priority />
+          <span translate="no" className="text-[12px] font-semibold uppercase tracking-[0.2em] text-walnut md:text-[13px]">Fashion Home</span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

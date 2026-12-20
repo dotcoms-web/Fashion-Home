@@ -21,3 +21,6 @@ export type Product = {
   updated_at: string;
   categories?: Category | null;
 };
+
+/** A tappable dot on the homepage photo. x and y are percentages of the photo. */
+export type Hotspot = { id: string; x: number; y: number; product_id: string };

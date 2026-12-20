@@ -16,7 +16,7 @@ export default function ProductCard({
   return (
     <Reveal delay={(index % 4) * 80} className={large ? "md:col-span-2 md:row-span-2" : ""}>
       <Link href={`/products/${product.slug}`} className={`group flex flex-col rounded-[28px] ${large ? "md:h-full" : ""}`}>
-        <div className={`relative overflow-hidden rounded-[28px] bg-sand ${large ? "aspect-[4/5] md:aspect-auto md:min-h-[420px] md:flex-1" : "aspect-[4/5]"}`}>
+        <div className={`arch relative overflow-hidden bg-sand ${large ? "aspect-[4/5] md:aspect-auto md:min-h-[420px] md:flex-1" : "aspect-[4/5]"}`}>
           {image ? (
             <Image
               src={image}

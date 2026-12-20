@@ -22,3 +22,16 @@ export async function getHeroImage(supabase: SupabaseClient) {
   const { data } = await supabase.from("settings").select("value").eq("key", "hero_image").maybeSingle();
   return data?.value || "";
 }
+
+/** "Shop the room" dots saved from the admin panel (empty list if none). */
+export async function getHotspots(supabase: SupabaseClient) {
+  const { data } = await supabase.from("settings").select("value").eq("key", "hero_hotspots").maybeSingle();
+  try {
+    const arr = JSON.parse(data?.value || "[]");
+    return (Array.isArray(arr) ? arr : []).filter(
+      (h) => h && typeof h.x === "number" && typeof h.y === "number" && typeof h.product_id === "string" && h.product_id
+    ) as import("@/types").Hotspot[];
+  } catch {
+    return [];
+  }
+}

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { supabasePublic } from "@/lib/supabase/public";
-import { getHeroImage, getWhatsAppNumber } from "@/lib/settings";
+import { getHeroImage, getHotspots, getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import ScrollWords from "@/components/ScrollWords";
-import HeroCard from "@/components/HeroCard";
+import HeroShop, { type ShopSpot } from "@/components/HeroShop";
 import ProductChapter from "@/components/ProductChapter";
 import CategoryTiles, { type Tile } from "@/components/CategoryTiles";
 import Image from "next/image";
@@ -49,57 +49,44 @@ export default async function HomePage() {
     if (p.category_id && p.images?.[0] && !coverByCategory.has(p.category_id)) coverByCategory.set(p.category_id, p.images[0]);
   });
   const tiles: Tile[] = ((categories ?? []) as Category[]).map((c) => ({ name: c.name, slug: c.slug, image: c.image_url || coverByCategory.get(c.id) }));
-  const first = products[0];
+  const spotRows = await getHotspots(supabase);
+  const spotIds = spotRows.map((h) => h.product_id);
+  const { data: spotProducts } = spotIds.length
+    ? await supabase.from("products").select("id,name,slug,price,currency,images").in("id", spotIds).eq("is_published", true)
+    : { data: [] };
+  const byId = new Map((spotProducts ?? []).map((p: { id: string; name: string; slug: string; price: number | null; currency: string; images: string[] | null }) => [p.id, p]));
+  const spots: ShopSpot[] = spotRows.flatMap((h) => {
+    const p = byId.get(h.product_id);
+    return p ? [{ id: h.id, x: h.x, y: h.y, product: { name: p.name, slug: p.slug, price: p.price, currency: p.currency, image: p.images?.[0] } }] : [];
+  });
 
   return (
     <div>
-      {/* HERO: the photo is the hero. Headline sits over it; glass floats on top. */}
-      <section className="p-3 md:p-4">
-        <HeroCard className="relative flex h-[calc(100svh-1.5rem)] min-h-[560px] overflow-hidden rounded-[32px] bg-surface-dark text-white will-change-transform md:h-[calc(100svh-2rem)] md:rounded-[48px]">
-          <div data-parallax className="absolute inset-0">
-            {hero ? (
-              <Image src={hero} alt="Fashion Home showroom" fill priority sizes="100vw" className="scale-in object-cover" />
-            ) : (
-              <div className="h-full w-full bg-[radial-gradient(90%_80%_at_72%_18%,#2E6B52_0%,#173B2C_55%,#0E261C_100%)]">
-                <Image src="/logo-mark-light.png" alt="" width={520} height={470} priority className="absolute right-[8%] top-[22%] w-48 opacity-20 md:w-80" />
-              </div>
-            )}
-          </div>
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,18,14,0.86)_0%,rgba(10,18,14,0.5)_36%,rgba(10,18,14,0.12)_68%,rgba(10,18,14,0.28)_100%)]" />
-
-          {first && (
-            <Link href={`/products/${first.slug}`} className="glass-dark absolute right-4 top-[88px] hidden items-center gap-4 rounded-full py-2 pl-6 pr-2 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:flex md:right-8 md:top-[104px]">
-              <span className="text-left">
-                <span className="block text-[11px] uppercase tracking-[0.18em] opacity-80">Featured</span>
-                <span className="block text-[15px] font-medium leading-tight">{first.name}</span>
-              </span>
-              <span className="glass-dark flex h-11 w-11 items-center justify-center rounded-full"><ArrowRight className="h-5 w-5" /></span>
-            </Link>
-          )}
-
-          <div data-hero-content className="relative z-10 mt-auto w-full px-5 pb-6 md:px-12 md:pb-12">
-            <div className="grid items-end gap-6 md:grid-cols-12 md:gap-10">
-              <div className="md:col-span-8">
-                <p className="fade-up eyebrow !text-white/80" style={{ ["--d" as string]: "100ms" }}>Fashion Home &middot; Furniture</p>
-                <h1 className="type-display mt-4 text-white">
-                  <span className="block"><Words text="Furniture," start={150} /></span>
-                  <span className="block font-light text-white/90"><Words text="considered." start={330} /></span>
-                </h1>
-              </div>
-              <div className="fade-up md:col-span-4 md:pb-2" style={{ ["--d" as string]: "500ms" }}>
-                <p className="type-lead max-w-[30ch] text-white/90">Sofas and pieces made to be lived with, not just looked at.</p>
-                <div className="mt-6 flex items-center gap-3">
-                  <Link href="/products" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-brand px-7 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98] sm:flex-none">
-                    Explore the Collection
-                  </Link>
-                  <a href={waHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="glass-dark inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:w-auto sm:px-6">
-                    <WhatsAppIcon className="h-5 w-5" /> <span className="hidden sm:inline">WhatsApp</span>
-                  </a>
-                </div>
+      {/* HERO: light and airy. Text on the left, arch photo with shoppable dots on the right. */}
+      <section className="container-apple pb-12 pt-24 md:pb-20 md:pt-28">
+        <div className="grid items-center gap-9 md:grid-cols-12 md:gap-10 lg:gap-16">
+          <div className="md:col-span-6">
+            <p className="fade-up eyebrow" style={{ ["--d" as string]: "80ms" }}>Fashion Home &middot; Furniture</p>
+            <h1 className="type-display mt-4 text-content">
+              <span className="block"><Words text="Furniture," start={120} /></span>
+              <span className="block font-light text-accent-mid"><Words text="considered." start={300} /></span>
+            </h1>
+            <div className="fade-up" style={{ ["--d" as string]: "500ms" }}>
+              <p className="type-lead mt-6 max-w-[30ch] text-content-secondary">Sofas and pieces made to be lived with, not just looked at.</p>
+              <div className="mt-7 flex items-center gap-3">
+                <Link href="/products" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-brand px-7 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98] sm:flex-none">
+                  Explore the Collection
+                </Link>
+                <a href={waHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center gap-2 rounded-full text-[15px] font-medium text-walnut ring-1 ring-inset ring-walnut/30 transition-[background-color,color,transform] duration-300 hover:bg-walnut hover:text-surface-light active:scale-[0.98] sm:w-auto sm:px-6">
+                  <WhatsAppIcon className="h-5 w-5" /> <span className="hidden sm:inline">WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
-        </HeroCard>
+          <div className="fade-up md:col-span-6" style={{ ["--d" as string]: "350ms" }}>
+            <HeroShop src={hero || undefined} spots={spots} number={number} siteUrl={siteUrl} />
+          </div>
+        </div>
       </section>
 
       {/* STATEMENT (dark) */}

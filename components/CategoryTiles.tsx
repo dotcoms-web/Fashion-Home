@@ -14,7 +14,7 @@ export default function CategoryTiles({ tiles }: { tiles: Tile[] }) {
       </div>
       <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mt-14 md:gap-5 md:px-10">
         {tiles.map((t) => (
-          <Link key={t.slug} href={`/products?category=${t.slug}`} className="group relative aspect-[3/4] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[28px] bg-sand sm:w-[360px] md:w-[440px] md:rounded-[36px]">
+          <Link key={t.slug} href={`/products?category=${t.slug}`} className="group relative aspect-[3/4] w-[78vw] shrink-0 snap-start arch overflow-hidden bg-sand sm:w-[360px] md:w-[440px]">
             {t.image ? (
               <Image src={t.image} alt="" fill sizes="(min-width: 768px) 440px, 78vw" className="object-cover transition-transform duration-[1400ms] ease-apple group-hover:scale-[1.05]" loading="lazy" />
             ) : (
