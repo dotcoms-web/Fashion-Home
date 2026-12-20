@@ -11,7 +11,7 @@ export default function HeroMedia({ src, chipLabel, chipHref }: { src?: string; 
         {src ? (
           <Image src={src} alt="Fashion Home showroom" fill priority sizes="100vw" className="object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(120%_90%_at_30%_20%,#F7E8D8_0%,#E6D0B7_55%,#D3B999_100%)]">
+          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(120%_90%_at_30%_20%,#F4F1EA_0%,#DCE3D6_55%,#B8C7B2_100%)]">
             <Image src="/logo-mark.png" alt="" width={260} height={235} priority className="w-40 opacity-60 md:w-64" />
           </div>
         )}

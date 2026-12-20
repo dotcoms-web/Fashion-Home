@@ -42,7 +42,7 @@ export default function NavBar({ whatsapp }: { whatsapp: string }) {
 
         <div className="flex items-center gap-1">
           {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="hidden h-10 items-center rounded-full bg-walnut px-5 text-[13px] font-medium text-surface-light transition-colors hover:bg-content md:inline-flex">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="hidden h-10 items-center rounded-full bg-brand px-5 text-[13px] font-medium text-surface-light transition-colors hover:bg-brand-hover md:inline-flex">
               WhatsApp
             </a>
           )}

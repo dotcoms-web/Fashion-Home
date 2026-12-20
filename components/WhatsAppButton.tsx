@@ -11,7 +11,7 @@ export default function WhatsAppButton({ product, number, siteUrl, className = "
       product={product}
       number={number}
       siteUrl={siteUrl}
-      className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-walnut px-8 text-[15px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-content active:scale-[0.98] ${className}`}
+      className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-brand px-8 text-[15px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98] ${className}`}
     >
       <WhatsAppIcon />
       Enquire on WhatsApp

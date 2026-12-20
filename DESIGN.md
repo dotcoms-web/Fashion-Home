@@ -6,14 +6,17 @@ white space, one idea per screen, and photography doing the selling. Nothing dec
 furniture. Motion is slow and physical (long ease-out curves), never bouncy or constant.
 
 ## 2. Color Palette & Roles
-Sampled from the Fashion Home logo.
-- **Linen Cream (#FAF1E8)**: page background. Also the logo's own background.
-- **Walnut Brown (#5E4429)**: primary buttons, headings accents, the logo's ink.
-- **Deep Espresso (#3A2A1A)**: body text, dark sections (footer, closing call to action).
-- **Sandstone (#F1E3D3)**: image placeholders and alternate section backgrounds.
-- **Clay Tan (#BA9F83)**: the chair in the logo. Decorative only (hairlines, dark-section accents); too light for text on cream.
-- **Mocha (#8A7050)**: large secondary headline text (4.2:1 on cream, large text only).
-- **Umber (#7A6148)**: small secondary text and labels (5.2:1 on cream).
+Forest & Terracotta: a clean warm-white base, deep forest for depth, one vivid terracotta accent.
+- **Warm White (#FAF8F4)**: page background.
+- **Light Stone (#F0EBE3)**: alternating panels, image placeholders.
+- **Ink (#1A1A17)**: headlines and body text (16.4:1 on white).
+- **Slate Taupe (#5C584E)**: secondary text (6.7:1 on white).
+- **Deep Forest (#173B2C)**: dark sections (story, closing call to action, footer), outlines, links.
+- **Terracotta (#B4491F)**: primary buttons with white text (5.4:1). Hover #963A14.
+- **Terracotta Large (#C65A33)**: big accent headline words and numerals only (4.0:1, large text).
+- **Terracotta Text (#A8461F)**: small accent labels (5.6:1).
+- **Peach (#EE9A70)**: accent on dark forest (5.6:1) and hover fills.
+The original brown logo is kept as supplied.
 
 ## 3. Typography Rules
 One family, Outfit. Headlines are medium weight (500) with tight tracking (-0.035em) and a line height
@@ -22,7 +25,7 @@ line height, capped at about 65 characters. Small labels are uppercase with wide
 prices and steps use tabular figures. Headlines use `text-wrap: balance`.
 
 ## 4. Component Stylings
-- **Buttons:** Pill-shaped, minimum 48px tall. Primary is solid Walnut with cream text; secondary is an outlined pill. Press feedback is a 2% scale-down.
+- **Buttons:** Pill-shaped, minimum 48px tall. Primary is solid Terracotta with white text; secondary is an outlined pill. Press feedback is a 2% scale-down.
 - **Navigation:** A floating liquid-glass pill (blur, 1px hairline edge, inner top highlight), inset from the screen edges, with a glass dropdown sheet on mobile.
 - **Image panels:** Very generously rounded corners (28-44px) on Sandstone. Labels sit outside and below, never on top of the photo, except one glass chip on the hero.
 - **Inputs (admin):** Softly rounded, hairline border, 16px text on mobile, clear focus ring.

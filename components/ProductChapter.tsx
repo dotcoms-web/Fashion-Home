@@ -84,7 +84,7 @@ export default function ProductChapter({ product, dark, number, siteUrl }: { pro
             {product.image ? (
               <Image src={product.image} alt={product.name} fill sizes="100vw" className="object-cover" loading="lazy" />
             ) : (
-              <div className="h-full w-full bg-[radial-gradient(120%_90%_at_30%_20%,#F7E8D8_0%,#E6D0B7_55%,#D3B999_100%)]" />
+              <div className="h-full w-full bg-[radial-gradient(120%_90%_at_30%_20%,#F4F1EA_0%,#DCE3D6_55%,#B8C7B2_100%)]" />
             )}
           </div>
           <div ref={shade} className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" style={{ opacity: 0 }} />

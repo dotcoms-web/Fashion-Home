@@ -18,7 +18,7 @@ export default function CategoryTiles({ tiles }: { tiles: Tile[] }) {
             {t.image ? (
               <Image src={t.image} alt="" fill sizes="(min-width: 768px) 440px, 78vw" className="object-cover transition-transform duration-[1400ms] ease-apple group-hover:scale-[1.05]" loading="lazy" />
             ) : (
-              <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#F7E8D8_0%,#E6D0B7_55%,#D3B999_100%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#F4F1EA_0%,#DCE3D6_55%,#B8C7B2_100%)]" />
             )}
             <div className={`absolute inset-0 ${t.image ? "bg-gradient-to-t from-black/60 via-black/5 to-transparent" : ""}`} />
             <div className={`absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8 ${t.image ? "text-surface-light" : "text-walnut"}`}>

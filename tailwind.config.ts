@@ -7,13 +7,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        surface: { light: "#FAF1E8", dark: "#3A2A1A" }, // cream / deep walnut
-        content: { DEFAULT: "#3A2A1A", inverse: "#FAF1E8", secondary: "#7A6148" },
-        walnut: "#5E4429", // logo brown
-        accent: { DEFAULT: "#BA9F83", mid: "#8A7050", dark: "#7A6148" }, // logo tan
-        sand: "#F1E3D3",
-        hairline: "rgba(94,68,41,0.16)",
-        "hairline-dark": "rgba(250,241,232,0.16)",
+        // Forest & Terracotta
+        surface: { light: "#FAF8F4", dark: "#173B2C" }, // warm white / deep forest
+        content: { DEFAULT: "#1A1A17", inverse: "#FAF8F4", secondary: "#5C584E" },
+        walnut: "#173B2C", // forest: headings, links, outlines
+        brand: { DEFAULT: "#B4491F", hover: "#963A14" }, // terracotta: primary buttons
+        accent: { DEFAULT: "#EE9A70", mid: "#C65A33", dark: "#A8461F" }, // peach (on dark) / terracotta large / terracotta small text
+        sand: "#F0EBE3", // light stone panels
+        hairline: "rgba(23,59,44,0.14)",
+        "hairline-dark": "rgba(250,248,244,0.16)",
       },
       fontFamily: {
         display: ["var(--font-sans)", "system-ui", "sans-serif"],

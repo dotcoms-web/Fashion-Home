@@ -63,7 +63,7 @@ export default async function HomePage() {
             Sofas and pieces made to be lived with, not just looked at.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            <Link href="/products" className="inline-flex min-h-[48px] items-center rounded-full bg-walnut px-8 text-[16px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-content active:scale-[0.98]">
+            <Link href="/products" className="inline-flex min-h-[48px] items-center rounded-full bg-brand px-8 text-[16px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
               Explore the Collection
             </Link>
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-1.5 text-[16px] font-medium text-walnut transition-opacity hover:opacity-70">
@@ -118,7 +118,7 @@ export default async function HomePage() {
             <li key={t}>
               <Reveal delay={i * 110}>
                 <div className="border-t border-walnut/30 pt-6">
-                  <span className="text-[clamp(3.5rem,7vw,5.5rem)] font-medium leading-none tabular-nums tracking-tightest text-accent">0{i + 1}</span>
+                  <span className="text-[clamp(3.5rem,7vw,5.5rem)] font-medium leading-none tabular-nums tracking-tightest text-accent-mid">0{i + 1}</span>
                   <h3 className="mt-6 text-[28px] tracking-tight text-content">{t}</h3>
                   <p className="mt-3 max-w-xs text-[17px] leading-relaxed text-content-secondary">{d}</p>
                 </div>

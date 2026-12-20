@@ -26,7 +26,7 @@ export default function StickyEnquire({ product, number, siteUrl, price }: { pro
         <p className="truncate text-[15px] font-medium leading-tight text-content">{product.name}</p>
         {price && <p className="text-[13px] tabular-nums text-content-secondary">{price}</p>}
       </div>
-      <EnquireLink product={product} number={number} siteUrl={siteUrl} tabIndex={show ? 0 : -1} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-walnut px-6 text-[14px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-content active:scale-[0.98]">
+      <EnquireLink product={product} number={number} siteUrl={siteUrl} tabIndex={show ? 0 : -1} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-brand px-6 text-[14px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
         <WhatsAppIcon className="h-4 w-4" /> Enquire
       </EnquireLink>
     </div>

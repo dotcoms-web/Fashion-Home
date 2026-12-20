@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Fashion Home | Furniture, Considered",
   description: "Sofas and furniture made to be lived with. Browse the collection and enquire on WhatsApp.",
 };
-export const viewport: Viewport = { themeColor: "#FAF1E8", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FAF8F4", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const whatsapp = await getWhatsAppNumber(supabasePublic());
