@@ -29,11 +29,12 @@ export default function ProductCard({
           ) : (
             <div className="flex h-full items-center justify-center text-[13px] text-accent-dark">Photo coming soon</div>
           )}
+          {product.categories?.name && <span className="glass-dark absolute left-3 top-3 rounded-full px-3.5 py-1.5 text-[12px] font-medium">{product.categories.name}</span>}
         </div>
         <div className="mt-4 px-1">
           <h3 className="line-clamp-2 text-[19px] font-medium leading-tight tracking-tight text-content">{product.name}</h3>
           <p className="mt-1 text-[14px] tabular-nums text-content-secondary">
-            {[product.categories?.name, product.price != null ? `${product.currency}\u00A0${Number(product.price).toLocaleString()}` : null].filter(Boolean).join(" · ")}
+            {product.price != null ? `${product.currency}\u00A0${Number(product.price).toLocaleString()}` : ""}
           </p>
         </div>
       </Link>

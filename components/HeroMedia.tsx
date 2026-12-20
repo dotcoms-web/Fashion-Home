@@ -15,7 +15,7 @@ export default function HeroMedia({ src, chipLabel, chipHref }: { src?: string; 
             <Image src="/logo-mark.png" alt="" width={260} height={235} priority className="w-40 opacity-60 md:w-64" />
           </div>
         )}
-        <Link href={chipHref} className="glass absolute bottom-4 left-4 inline-flex min-h-[44px] items-center gap-2 rounded-full pl-5 pr-4 text-[14px] font-medium text-walnut transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] md:bottom-7 md:left-7">
+        <Link href={chipHref} className="glass-dark absolute bottom-4 left-4 inline-flex min-h-[48px] items-center gap-2 rounded-full pl-5 pr-4 text-[14px] font-medium hover:scale-[1.03] active:scale-[0.98] md:bottom-7 md:left-7">
           {chipLabel}
           <ArrowRight />
         </Link>

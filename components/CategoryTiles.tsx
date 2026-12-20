@@ -20,10 +20,9 @@ export default function CategoryTiles({ tiles }: { tiles: Tile[] }) {
             ) : (
               <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_30%_20%,#F4F1EA_0%,#DCE3D6_55%,#B8C7B2_100%)]" />
             )}
-            <div className={`absolute inset-0 ${t.image ? "bg-gradient-to-t from-black/60 via-black/5 to-transparent" : ""}`} />
-            <div className={`absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8 ${t.image ? "text-surface-light" : "text-walnut"}`}>
-              <span className="text-[clamp(2rem,4vw,3rem)] font-medium leading-none tracking-tightest">{t.name}</span>
-              <ArrowRight className="h-6 w-6 shrink-0 transition-transform duration-500 ease-apple group-hover:translate-x-1.5" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-6">
+              <span className={`${t.image ? "glass-dark" : "glass"} rounded-full px-6 py-3.5 text-[clamp(1.25rem,2.4vw,1.6rem)] font-medium leading-none tracking-tight`}>{t.name}</span>
+              <span className={`${t.image ? "glass-dark" : "glass"} flex h-12 w-12 shrink-0 items-center justify-center rounded-full`} aria-hidden="true"><ArrowRight className="h-5 w-5 transition-transform duration-500 ease-apple group-hover:translate-x-0.5" /></span>
             </div>
           </Link>
         ))}
