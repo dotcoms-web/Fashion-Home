@@ -1,4 +1,4 @@
-/** Tell the public site to refresh right now (call after any admin save). */
-export async function revalidateSite() {
-  try { await fetch("/api/revalidate", { method: "POST" }); } catch { /* the site refreshes on its own within a minute */ }
+/** Tell the public site to refresh. Fire-and-forget (keepalive) so the admin never waits on it. */
+export function revalidateSite() {
+  try { return fetch("/api/revalidate", { method: "POST", keepalive: true }).catch(() => {}); } catch { return Promise.resolve(); }
 }

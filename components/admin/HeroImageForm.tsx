@@ -16,7 +16,7 @@ export default function HeroImageForm({ initialUrl }: { initialUrl: string }) {
   async function save(value: string) {
     const { error } = await supabase.from("settings").upsert({ key: "hero_image", value, updated_at: new Date().toISOString() });
     if (error) throw error;
-    await revalidateSite();
+    void revalidateSite();
     setUrl(value);
     router.refresh();
   }

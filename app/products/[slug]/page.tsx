@@ -5,6 +5,8 @@ import { getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import StickyEnquire from "@/components/StickyEnquire";
+import ShareProduct from "@/components/ShareProduct";
+import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import type { Product } from "@/types";
 
@@ -14,6 +16,21 @@ export const revalidate = 60;
 export async function generateStaticParams() {
   const { data } = await supabasePublic().from("products").select("slug").eq("is_published", true);
   return (data ?? []).map((p: { slug: string }) => ({ slug: p.slug }));
+}
+
+// Rich link preview (photo, name, price) when the link is pasted into WhatsApp.
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const { data: p } = await supabasePublic().from("products").select("name,description,price,currency,images").eq("slug", params.slug).eq("is_published", true).maybeSingle();
+  if (!p) return {};
+  const price = p.price != null ? ` - ${p.currency} ${Number(p.price).toLocaleString()}` : "";
+  const title = `${p.name}${price} | Fashion Home`;
+  const description = (p.description || "See photos and details, and enquire on WhatsApp.").replace(/\s+/g, " ").slice(0, 160);
+  const image = p.images?.[0];
+  return {
+    title, description,
+    openGraph: { title, description, type: "website", siteName: "Fashion Home", images: image ? [{ url: image, alt: p.name }] : [] },
+    twitter: { card: "summary_large_image", title, description, images: image ? [image] : [] },
+  };
 }
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
@@ -26,6 +43,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const number = await getWhatsAppNumber(supabase);
   const siteUrl = getSiteUrl();
   const mini = { name: p.name, slug: p.slug, price: p.price, currency: p.currency };
+  const miniWithId = { ...mini, id: p.id };
   const price = p.price != null ? `${p.currency}\u00A0${Number(p.price).toLocaleString()}` : "";
 
   return (
@@ -34,7 +52,10 @@ export default async function ProductPage({ params }: { params: { slug: string }
         {p.categories?.name && <p className="eyebrow">{p.categories.name}</p>}
         <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
         {price && <p className="mt-5 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
-        <WhatsAppButton product={mini} number={number} siteUrl={siteUrl} className="mt-8" />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <WhatsAppButton product={mini} number={number} siteUrl={siteUrl} />
+          <ShareProduct product={miniWithId} />
+        </div>
       </header>
 
       {/* Mobile: swipe strip. Desktop: big lead photo, then a two-up grid. */}
@@ -79,7 +100,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </section>
       )}
 
-      <StickyEnquire product={mini} number={number} siteUrl={siteUrl} price={price} />
+      <StickyEnquire product={miniWithId} number={number} siteUrl={siteUrl} price={price} />
     </div>
   );
 }

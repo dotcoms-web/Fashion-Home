@@ -48,7 +48,7 @@ export default function HotspotEditor({ image, products, initial }: { image: str
     setMsg(null);
     const { error } = await supabase.from("settings").upsert({ key: "hero_hotspots", value: JSON.stringify(valid), updated_at: new Date().toISOString() });
     if (error) { setSaving(false); return setMsg({ ok: false, text: error.message }); }
-    await revalidateSite();
+    void revalidateSite();
     setSaving(false);
     setMsg({ ok: true, text: "Saved. The dots are live on the home page." });
     router.refresh();

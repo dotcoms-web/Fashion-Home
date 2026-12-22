@@ -26,7 +26,7 @@ export default function SettingsForm({ initialNumber }: { initialNumber: string 
       .upsert({ key: "whatsapp_number", value: normalized, updated_at: new Date().toISOString() });
     setSaving(false);
     if (error) return setMessage({ ok: false, text: error.message });
-    await revalidateSite();
+    void revalidateSite();
     setNumber(normalized);
     setMessage({ ok: true, text: "Saved. All product links now use this number." });
     router.refresh();

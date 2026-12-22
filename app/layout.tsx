@@ -7,10 +7,12 @@ import Footer from "@/components/Footer";
 import GlassPointer from "@/components/GlassPointer";
 import { supabasePublic } from "@/lib/supabase/public";
 import { getWhatsAppNumber } from "@/lib/settings";
+import { getSiteUrl } from "@/lib/site";
 
 const font = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl() ? new URL(getSiteUrl()) : undefined,
   title: "Fashion Home | Furniture, Considered",
   description: "Sofas and furniture made to be lived with. Browse the collection and enquire on WhatsApp.",
 };

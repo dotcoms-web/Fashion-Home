@@ -97,7 +97,7 @@ export default function ProductForm({
       return;
     }
 
-    await revalidateSite();
+    void revalidateSite();
     router.push("/admin");
     router.refresh();
   }

@@ -18,8 +18,9 @@ export default function CategoryManager({ categories }: { categories: Category[]
   const [editName, setEditName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  async function done() { await revalidateSite(); router.refresh(); }
+  async function done() { void revalidateSite(); router.refresh(); }
 
   async function add(e: React.FormEvent) {
     e.preventDefault();
@@ -41,7 +42,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
   }
 
   async function remove(c: Category) {
-    if (!confirm(`Delete "${c.name}"? Its products will become uncategorised.`)) return;
+    setConfirmId(null);
     const { error } = await supabase.from("categories").delete().eq("id", c.id);
     if (error) return setError(error.message);
     await done();
@@ -108,7 +109,15 @@ export default function CategoryManager({ categories }: { categories: Category[]
                   </label>
                   {c.image_url && <button onClick={() => setPhoto(c, null)} className="btn-small text-content-secondary">Remove photo</button>}
                   <button onClick={() => { setEditingId(c.id); setEditName(c.name); }} className="btn-small text-content-secondary">Rename</button>
-                  <button onClick={() => remove(c)} className="btn-small text-red-600">Delete</button>
+                  {confirmId === c.id ? (
+                    <>
+                      <span className="text-[14px]">Delete? Products become uncategorised.</span>
+                      <button onClick={() => remove(c)} className="btn-small bg-red-600 text-white">Yes, delete</button>
+                      <button onClick={() => setConfirmId(null)} className="btn-small text-content-secondary">Cancel</button>
+                    </>
+                  ) : (
+                    <button onClick={() => setConfirmId(c.id)} className="btn-small text-red-600">Delete</button>
+                  )}
                 </>
               )}
             </div>

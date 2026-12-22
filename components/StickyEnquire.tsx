@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import EnquireLink from "@/components/EnquireLink";
 import { WhatsAppIcon } from "@/components/Icons";
+import ShareProduct from "@/components/ShareProduct";
 
-type P = { name: string; slug: string; price: number | null; currency: string };
+type P = { id?: string; name: string; slug: string; price: number | null; currency: string };
 
 /** Glass bar that slides up once you scroll past the product header. */
 export default function StickyEnquire({ product, number, siteUrl, price }: { product: P; number: string; siteUrl: string; price: string }) {
@@ -26,9 +27,12 @@ export default function StickyEnquire({ product, number, siteUrl, price }: { pro
         <p className="truncate text-[15px] font-medium leading-tight text-content">{product.name}</p>
         {price && <p className="text-[13px] tabular-nums text-content-secondary">{price}</p>}
       </div>
+      <div className="flex shrink-0 items-center gap-2">
+      <ShareProduct product={product} variant="icon" />
       <EnquireLink product={product} number={number} siteUrl={siteUrl} tabIndex={show ? 0 : -1} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-brand px-6 text-[14px] font-medium text-surface-light transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.98]">
         <WhatsAppIcon className="h-4 w-4" /> Enquire
       </EnquireLink>
+      </div>
     </div>
   );
 }
