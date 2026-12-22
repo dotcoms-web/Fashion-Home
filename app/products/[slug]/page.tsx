@@ -48,18 +48,18 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
   return (
     <div className="pb-32">
-      <header className="container-apple pt-28 text-center md:pt-40">
+      <header className="container-apple pt-16 text-center md:pt-24">
         {p.categories?.name && <p className="eyebrow">{p.categories.name}</p>}
-        <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
-        {price && <p className="mt-5 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <h1 className="mx-auto mt-4 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
+        {price && <p className="mt-3 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton product={mini} number={number} siteUrl={siteUrl} />
           <ShareProduct product={miniWithId} />
         </div>
       </header>
 
       {/* Mobile: swipe strip. Desktop: big lead photo, then a two-up grid. */}
-      <div className="mt-12 md:mt-20">
+      <div className="mt-6 md:mt-10">
         <div className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 md:hidden">
           {images.length === 0 && <div className="aspect-[4/5] w-full rounded-[28px] bg-sand" />}
           {images.map((img, i) => (
