@@ -29,7 +29,7 @@ export default function ProductCard({
           ) : (
             <div className="flex h-full items-center justify-center text-[13px] text-accent-dark">Photo coming soon</div>
           )}
-          {product.categories?.name && <span className="glass-dark absolute left-3 top-3 rounded-full px-3.5 py-1.5 text-[12px] font-medium">{product.categories.name}</span>}
+          {product.categories?.name && <span className="glass-dark absolute left-7 top-6 rounded-full px-3.5 py-1.5 text-[12px] font-medium">{product.categories.name}</span>}
         </div>
         <div className="mt-4 px-1">
           <h3 className="line-clamp-2 text-[19px] font-medium leading-tight tracking-tight text-content">{product.name}</h3>
