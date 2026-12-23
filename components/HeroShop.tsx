@@ -68,8 +68,9 @@ export default function HeroShop({ src, spots, number, siteUrl }: { src?: string
           </div>
         ) : (
           spots.length > 0 && (
-            <span className="glass-dark fade-up pointer-events-none absolute bottom-4 left-1/2 w-max max-w-[82%] -translate-x-1/2 rounded-[22px] px-4 py-2 text-center text-[12px] font-medium leading-snug" style={{ ["--d" as string]: "1400ms" }}>
-              Tap the dots to shop the room
+            <span className="glass-dark fade-up pointer-events-none absolute bottom-4 left-1/2 max-w-[90%] -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-2 text-[12px] font-medium" style={{ ["--d" as string]: "1400ms" }}>
+              <span className="sm:hidden">Tap to shop</span>
+              <span className="hidden sm:inline">Tap the dots to shop the room</span>
             </span>
           )
         )}
