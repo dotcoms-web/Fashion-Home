@@ -5,14 +5,20 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { compressImage } from "@/lib/compressImage";
 import type { Category, Product } from "@/types";
 
+/** Slugifies a filename while keeping its real extension, e.g. "My Photo.PNG" -> "my-photo.png". */
 function slugify(input: string) {
-  return input
+  const dot = input.lastIndexOf(".");
+  const base = dot > 0 ? input.slice(0, dot) : input;
+  const ext = dot > 0 ? input.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+  const slug = base
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+  return ext ? `${slug}.${ext}` : slug;
 }
 
 export default function ProductForm({
@@ -44,7 +50,8 @@ export default function ProductForm({
     setError(null);
 
     const uploaded: string[] = [];
-    for (const file of Array.from(files)) {
+    for (const rawFile of Array.from(files)) {
+      const file = await compressImage(rawFile);
       const path = `${Date.now()}-${slugify(file.name)}`;
       const { error: uploadError } = await supabase.storage
         .from("product-images")
