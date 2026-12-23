@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/products", label: "Collection" },
   { href: "/#story", label: "Our Story" },
   { href: "/#how", label: "How to Order" },
