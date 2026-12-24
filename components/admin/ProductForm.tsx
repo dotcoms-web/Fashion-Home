@@ -33,6 +33,7 @@ export default function ProductForm({
 
   const [name, setName] = useState(product?.name ?? "");
   const [price, setPrice] = useState(product?.price?.toString() ?? "");
+  const [compareAtPrice, setCompareAtPrice] = useState(product?.compare_at_price?.toString() ?? "");
   const [currency, setCurrency] = useState(product?.currency ?? "LKR");
   const [categoryId, setCategoryId] = useState(product?.category_id ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
@@ -85,6 +86,7 @@ export default function ProductForm({
       name,
       slug: slugify(name),
       price: price ? Number(price) : null,
+      compare_at_price: compareAtPrice ? Number(compareAtPrice) : null,
       currency,
       category_id: categoryId || null,
       description,
@@ -138,6 +140,17 @@ export default function ProductForm({
           />
         </Field>
       </div>
+
+      <Field label="Was price (optional, shows crossed out as a discount)">
+        <input
+          type="number"
+          step="0.01"
+          value={compareAtPrice}
+          onChange={(e) => setCompareAtPrice(e.target.value)}
+          className="input"
+          placeholder="Leave blank for no discount"
+        />
+      </Field>
 
       <Field label="Category">
         <select

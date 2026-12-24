@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
 import Reveal from "@/components/Reveal";
+import PriceTag from "@/components/PriceTag";
 
 export default function ProductCard({
   product,
@@ -33,8 +34,8 @@ export default function ProductCard({
         </div>
         <div className="mt-4 px-1">
           <h3 className="line-clamp-2 text-[19px] font-medium leading-tight tracking-tight text-content">{product.name}</h3>
-          <p className="mt-1 text-[14px] tabular-nums text-content-secondary">
-            {product.price != null ? `${product.currency}\u00A0${Number(product.price).toLocaleString()}` : ""}
+          <p className="mt-1 text-[14px] text-content-secondary">
+            <PriceTag price={product.price} compareAtPrice={product.compare_at_price} currency={product.currency} />
           </p>
         </div>
       </Link>

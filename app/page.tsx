@@ -112,7 +112,7 @@ export default async function HomePage() {
       {products.map((p, i) => (
         <ProductShowcase
           key={p.id}
-          product={{ name: p.name, slug: p.slug, price: p.price, currency: p.currency, category: p.categories?.name, description: p.description, images: p.images ?? [] }}
+          product={{ name: p.name, slug: p.slug, price: p.price, compare_at_price: p.compare_at_price, currency: p.currency, category: p.categories?.name, description: p.description, images: p.images ?? [] }}
           index={i}
           total={products.length}
           dark={i % 2 === 1}

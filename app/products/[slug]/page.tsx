@@ -8,6 +8,7 @@ import StickyEnquire from "@/components/StickyEnquire";
 import ShareProduct from "@/components/ShareProduct";
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
+import PriceTag from "@/components/PriceTag";
 import type { Product } from "@/types";
 
 export const revalidate = 60;
@@ -51,7 +52,11 @@ export default async function ProductPage({ params }: { params: { slug: string }
       <header className="container-apple pt-16 text-center md:pt-24">
         {p.categories?.name && <p className="eyebrow">{p.categories.name}</p>}
         <h1 className="mx-auto mt-4 max-w-5xl text-[clamp(2.75rem,8vw,7rem)] text-content">{p.name}</h1>
-        {price && <p className="mt-3 text-[20px] tabular-nums text-content-secondary md:text-[24px]">{price}</p>}
+        {price && (
+          <p className="mt-3 text-[20px] text-content-secondary md:text-[24px]">
+            <PriceTag price={p.price} compareAtPrice={p.compare_at_price} currency={p.currency} />
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton product={mini} number={number} siteUrl={siteUrl} />
           <ShareProduct product={miniWithId} />

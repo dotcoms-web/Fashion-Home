@@ -12,6 +12,7 @@ export type Product = {
   slug: string;
   description: string | null;
   price: number | null;
+  compare_at_price?: number | null;
   currency: string;
   category_id: string | null;
   images: string[];

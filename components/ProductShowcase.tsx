@@ -7,9 +7,10 @@ import EnquireLink from "@/components/EnquireLink";
 import Reveal from "@/components/Reveal";
 import ScrollScale from "@/components/ScrollScale";
 import { ArrowRight } from "@/components/Icons";
+import PriceTag from "@/components/PriceTag";
 
 export type ShowcaseProduct = {
-  name: string; slug: string; price: number | null; currency: string;
+  name: string; slug: string; price: number | null; compare_at_price?: number | null; currency: string;
   category?: string; description?: string | null; images: string[];
 };
 
@@ -72,7 +73,11 @@ export default function ProductShowcase({ product, index, total, dark, number, s
             <Reveal>
               <p className={`eyebrow tabular-nums ${dark ? "!text-accent" : ""}`}>{num} / {String(total).padStart(2, "0")}{product.category ? ` \u00B7 ${product.category}` : ""}</p>
               <h2 className="mt-4 text-[clamp(2.25rem,5vw,4rem)] leading-[1.02]">{product.name}</h2>
-              {price && <p className="mt-4 text-[26px] font-medium tabular-nums tracking-tight">{price}</p>}
+              {price && (
+                <p className="mt-4 text-[26px] font-medium tracking-tight">
+                  <PriceTag price={product.price} compareAtPrice={product.compare_at_price} currency={product.currency} />
+                </p>
+              )}
               {product.description && (
                 <p className={`mt-5 line-clamp-3 max-w-md text-[17px] leading-relaxed ${dark ? "text-surface-light/75" : "text-content-secondary"}`}>{product.description}</p>
               )}
