@@ -10,6 +10,7 @@ import CategoryTiles, { type Tile } from "@/components/CategoryTiles";
 import Image from "next/image";
 import { ArrowRight, WhatsAppIcon } from "@/components/Icons";
 import FloatingOrnaments from "@/components/FloatingOrnaments";
+import HolidaySparkle from "@/components/HolidaySparkle";
 import ChristmasTree from "@/components/ChristmasTree";
 import GiftBox from "@/components/GiftBox";
 import type { Category, Product } from "@/types";
@@ -68,6 +69,7 @@ export default async function HomePage() {
       {/* HERO: light and airy. Text on the left, arch photo with shoppable dots on the right. */}
       <section className="container-apple relative isolate pb-12 pt-24 md:pb-20 md:pt-28">
         <FloatingOrnaments />
+        <HolidaySparkle />
         <div className="grid items-center gap-9 md:grid-cols-12 md:gap-10 lg:gap-16">
           <div className="md:col-span-6">
             <p className="fade-up eyebrow" style={{ ["--d" as string]: "80ms" }}>Fashion Home &middot; Furniture</p>

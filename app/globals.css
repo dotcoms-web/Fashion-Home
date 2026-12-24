@@ -117,19 +117,19 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 /* Fairy lights: warm-white bulb, soft halo so it reads on light sections too. See components/FairyLights.tsx. */
 .fairy-bulb {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: radial-gradient(circle, #FFF7E8 0%, #FDEBC8 55%, transparent 100%);
-  box-shadow: 0 0 0 1px rgba(26,26,23,0.55), 0 0 6px 1px rgba(253,235,200,0.9);
+  box-shadow: 0 0 0 1px rgba(26,26,23,0.55), 0 0 9px 2px rgba(253,205,120,0.95);
   animation-name: fairyFlicker;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 @keyframes fairyFlicker {
-  0%, 100% { opacity: 0.7; box-shadow: 0 0 0 1px rgba(26,26,23,0.55), 0 0 4px 0.5px rgba(253,235,200,0.6); }
-  45% { opacity: 1; box-shadow: 0 0 0 1px rgba(26,26,23,0.45), 0 0 9px 2px rgba(253,235,200,1); }
-  60% { opacity: 0.85; }
+  0%, 100% { opacity: 0.78; box-shadow: 0 0 0 1px rgba(26,26,23,0.55), 0 0 6px 1px rgba(253,205,120,0.7); }
+  45% { opacity: 1; box-shadow: 0 0 0 1px rgba(26,26,23,0.45), 0 0 13px 3px rgba(253,205,120,1); }
+  60% { opacity: 0.9; }
 }
 
 /* Christmas tree reveal. See components/ChristmasTree.tsx. */
@@ -171,6 +171,18 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 @keyframes starGlow {
   0%, 100% { filter: drop-shadow(0 0 2px rgba(238,154,112,0.5)); }
   50% { filter: drop-shadow(0 0 9px rgba(238,154,112,0.95)); }
+}
+
+/* Hero sparkles, visible on every breakpoint. See components/HolidaySparkle.tsx. */
+.sparkle-twinkle {
+  animation-name: sparkleTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1) rotate(25deg); }
 }
 
 /* Floating hero ornaments. See components/FloatingOrnaments.tsx. */

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import SantaHat from "@/components/SantaHat";
 
 const links = [
   { href: "/", label: "Home" },
@@ -29,7 +30,10 @@ export default function NavBar({ whatsapp }: { whatsapp: string }) {
     <header className="fixed inset-x-0 top-2 z-40 px-3 pt-[env(safe-area-inset-top)] md:top-4">
       <nav aria-label="Main" className="glass mx-auto flex h-12 max-w-[1100px] md:h-14 items-center justify-between rounded-full pl-4 pr-2 md:pl-6">
         <Link href="/" className="flex items-center gap-2.5 rounded-full" aria-label="Fashion Home, home">
-          <Image src="/logo-mark.png" alt="" width={44} height={40} className="h-6 w-auto md:h-7" priority />
+          <span className="relative inline-flex h-6 w-auto md:h-7">
+            <Image src="/logo-mark.png" alt="" width={44} height={40} className="h-6 w-auto md:h-7" priority />
+            <SantaHat className="absolute left-[1px] -top-[7px] h-[13px] w-[13px] -rotate-[12deg] md:-top-[8px] md:h-[15px] md:w-[15px]" />
+          </span>
           <span translate="no" className="text-[12px] font-semibold uppercase tracking-[0.2em] text-walnut md:text-[13px]">Fashion Home</span>
         </Link>
 
