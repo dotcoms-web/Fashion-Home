@@ -5,6 +5,7 @@ import SiteChrome from "@/components/SiteChrome";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import GlassPointer from "@/components/GlassPointer";
+import Snowfall from "@/components/Snowfall";
 import { supabasePublic } from "@/lib/supabase/public";
 import { getWhatsAppNumber } from "@/lib/settings";
 import { getSiteUrl } from "@/lib/site";
@@ -24,6 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={font.variable}>
       <body>
         <GlassPointer />
+        <Snowfall />
         <SiteChrome nav={<NavBar whatsapp={whatsapp} />} footer={<Footer whatsapp={whatsapp} />}>
           {children}
         </SiteChrome>

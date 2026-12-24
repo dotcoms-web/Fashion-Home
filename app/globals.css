@@ -96,9 +96,28 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
 .menu-item { opacity: 0; transform: translateY(20px); animation: fadeUp 0.7s var(--ease) forwards; animation-delay: var(--d, 0ms); }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Festive snowfall: soft cream flakes, gentle fall + sway. See components/Snowfall.tsx. */
+.snowflake {
+  position: absolute;
+  top: -5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255,255,255,0.55) 70%, transparent 100%);
+  box-shadow: 0 0 2px rgba(26,26,23,0.28); /* soft dark halo so it still reads on light sections */
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10vh, 0); }
+  50% { transform: translate3d(var(--drift), 55vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal, .word, .fade-up, .menu-item { opacity: 1 !important; transform: none !important; }
+  .snowflake { display: none; }
 }
 
 .chapter-over:focus-within { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
