@@ -9,6 +9,9 @@ import ProductShowcase from "@/components/ProductShowcase";
 import CategoryTiles, { type Tile } from "@/components/CategoryTiles";
 import Image from "next/image";
 import { ArrowRight, WhatsAppIcon } from "@/components/Icons";
+import FloatingOrnaments from "@/components/FloatingOrnaments";
+import ChristmasTree from "@/components/ChristmasTree";
+import GiftBox from "@/components/GiftBox";
 import type { Category, Product } from "@/types";
 
 function Words({ text, start = 0 }: { text: string; start?: number }) {
@@ -63,7 +66,8 @@ export default async function HomePage() {
   return (
     <div>
       {/* HERO: light and airy. Text on the left, arch photo with shoppable dots on the right. */}
-      <section className="container-apple pb-12 pt-24 md:pb-20 md:pt-28">
+      <section className="container-apple relative isolate pb-12 pt-24 md:pb-20 md:pt-28">
+        <FloatingOrnaments />
         <div className="grid items-center gap-9 md:grid-cols-12 md:gap-10 lg:gap-16">
           <div className="md:col-span-6">
             <p className="fade-up eyebrow" style={{ ["--d" as string]: "80ms" }}>Fashion Home &middot; Furniture</p>
@@ -149,6 +153,20 @@ export default async function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* SEASONAL: Christmas tree reveal + gift box surprise */}
+      <section className="container-apple py-20 text-center md:py-32">
+        <Reveal>
+          <p className="eyebrow">Season&rsquo;s Greetings</p>
+          <h2 className="type-h1 mt-4 text-content">
+            Happy Holidays<br /><span className="text-accent-mid">from Fashion Home.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid items-center gap-14 md:grid-cols-2 md:gap-20">
+          <ChristmasTree />
+          <GiftBox whatsappHref={waHref} />
+        </div>
       </section>
 
       {/* CTA: WhatsApp greens */}
