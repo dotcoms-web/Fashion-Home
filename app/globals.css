@@ -132,46 +132,9 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
   60% { opacity: 0.9; }
 }
 
-/* Christmas tree reveal. See components/ChristmasTree.tsx. */
+/* Christmas tree reveal (the tree itself is a LottieFiles animation). See components/ChristmasTree.tsx. */
 .xmas-tree { opacity: 0; transform: scale(0.92) translateY(14px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
 .xmas-tree.in-view { opacity: 1; transform: none; }
-
-.tree-light {
-  fill: #5a6b55;
-  opacity: 0.3;
-  animation-name: treeLightTwinkle;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
-  animation-fill-mode: backwards;
-}
-.xmas-tree.in-view .tree-light { animation-play-state: running; }
-@keyframes treeLightTwinkle {
-  0%, 100% { opacity: 0.3; fill: #5a6b55; }
-  45% { opacity: 1; fill: #FFF7E8; filter: drop-shadow(0 0 3px rgba(253,235,200,0.9)); }
-  65% { opacity: 0.75; fill: #FDEBC8; }
-}
-
-.tree-ornament {
-  animation-name: ornamentSwing;
-  animation-duration: 4.6s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
-}
-.xmas-tree.in-view .tree-ornament { animation-play-state: running; }
-@keyframes ornamentSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-
-.tree-star {
-  animation: starGlow 3s ease-in-out infinite;
-  animation-play-state: paused;
-  transform-origin: 90px 56px;
-}
-.xmas-tree.in-view .tree-star { animation-play-state: running; animation-delay: 1.1s; }
-@keyframes starGlow {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(238,154,112,0.5)); }
-  50% { filter: drop-shadow(0 0 9px rgba(238,154,112,0.95)); }
-}
 
 /* Hero sparkles, visible on every breakpoint. See components/HolidaySparkle.tsx. */
 .sparkle-twinkle {
@@ -220,7 +183,6 @@ a, button, input, select, textarea, summary { touch-action: manipulation; }
   .snowflake { display: none; }
   .fairy-bulb { opacity: 0.85 !important; box-shadow: 0 0 2px rgba(26,26,23,0.25), 0 0 6px 1px rgba(253,235,200,0.9) !important; }
   .xmas-tree { opacity: 1 !important; transform: none !important; }
-  .tree-light { opacity: 1 !important; fill: #FDEBC8 !important; }
 }
 
 .chapter-over:focus-within { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
