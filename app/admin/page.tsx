@@ -3,6 +3,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { getWhatsAppNumber } from "@/lib/settings";
 import type { Product } from "@/types";
 import ProductRow from "@/components/admin/ProductRow";
+import FixPreviewsButton from "@/components/admin/FixPreviewsButton";
 
 export default async function AdminProductsPage() {
   const supabase = supabaseServer();
@@ -25,6 +26,8 @@ export default async function AdminProductsPage() {
       )}
 
       <p className="mt-5 text-[13px] text-content-secondary">Tap <b>Share</b> on a product to send its link to a customer on WhatsApp. They see all the photos on the page.</p>
+
+      <FixPreviewsButton products={(products as Product[] | null) ?? []} />
 
       <ul className="mt-4 divide-y divide-hairline">
         {(products as Product[] | null)?.map((p) => <ProductRow key={p.id} product={p} number={number} />)}

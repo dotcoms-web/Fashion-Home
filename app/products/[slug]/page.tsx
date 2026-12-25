@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const image = p.images?.[0];
   return {
     title, description,
-    openGraph: { title, description, type: "website", siteName: "Fashion Home", images: image ? [{ url: image, alt: p.name }] : [] },
+    openGraph: { title, description, type: "website", siteName: "Fashion Home", images: image ? [{ url: image, alt: p.name, type: "image/jpeg" }] : [] },
     twitter: { card: "summary_large_image", title, description, images: image ? [image] : [] },
   };
 }
